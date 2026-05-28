@@ -3,20 +3,30 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>AI アプリケーション</title>
-
-    <link rel="stylesheet" property="stylesheet" href="css/common.css" media="all">
-    <link rel="stylesheet" href="css/header.css">
-    <link rel="stylesheet" href="css/style.css">
+    <title>DX Insight</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+    <link rel="stylesheet" href="style/dlmodal.css">
+    <link rel="stylesheet" href="style/common.css">
+    <link rel="stylesheet" href="style/style_header.css">
+    <link rel="stylesheet" href="style/style.css">
+    <link rel="stylesheet" href="style/responsive.css">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@100..900&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
 
+    <link rel="icon" type="image/png" href="img/favicon.png" sizes="16x16">
+    <link rel="apple-touch-icon" href="img/favicon.png" sizes="180x180">
+
+    <!-- <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script> -->
+
+    
+
     <script type="text/javascript" src="js/jquery-3.7.1.min.js"></script>
+    <script type="text/javascript" src="js/header.js"></script>
 	<script type="text/javascript" src="js/smoothScroll.js"></script>
-	<!-- <script type="text/javascript" src="js/top.js"></script> -->
-	<!-- <script type="text/javascript" src="js/spnavi.js"></script> -->
+	<script type="text/javascript" src="js/top.js"></script>
+	<script type="text/javascript" src="js/spnavi.js"></script>
 	<script type="text/javascript" src="js/profmodal.js"></script>
 	<script type="text/javascript" src="js/move.js"></script>
 	<script type="text/javascript" src="js/mp_config.js"></script>
@@ -26,8 +36,31 @@
 	<script type="text/javascript" src="js/jquery-modal-video.min.js"></script>
     <script type="text/javascript" src="js/top_blog.js"></script>
     <script type="text/javascript" src="js/ailia_dx_chat.js"></script>
+    <script type="text/javascript" src="js/dlmodal.js"></script>
+
+    <!-- OGP画像 -->
+    <meta name="description"
+		content="「DX Insight」は、機密度に応じてAIを使い分ける統合AIアプリ。社外秘データはローカルLLMですべて端末内で処理、一般業務はChatGPT・Claude・Geminiから最適なモデルを選択できます。" />
+	<meta charset="utf-8" />
+	<meta property="og:title" content="DX Insight｜アイリア">
+	<meta property="og:description"
+		content="「DX Insight」は、機密度に応じてAIを使い分ける統合AIアプリ。社外秘データはローカルLLMですべて端末内で処理、一般業務はChatGPT・Claude・Geminiから最適なモデルを選択できます。">
+	<meta property="og:image"
+		content="https://ailia.ai/dx/img/dx-insight-ogp.png">
+	<meta property="og:url" content="https://ailia.ai/dx/">
+	<meta property="og:site_name" content="アイリア">
+
+    <!-- Google Tag Manager -->
+    <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+        new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+        j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+        'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+        })(window,document,'script','dataLayer','GTM-5Q579RMM');
+    </script>
+    <!-- End Google Tag Manager -->
 </head>
 <body>
+
     <header id="header">
         <nav>
             <div class="navArea">
@@ -45,14 +78,14 @@
                             <a href="/ai-computing/" class="ai-computing">AIコンピューティング</a>
                         </li>
                         <li>
-                            <a href="/ai-application/" target="_blank" class="ai-application current">AIアプリケーション</a>
+                            <a href="/ai-application/" class="ai-application">AIアプリケーション</a>
                         </li>
                         <li>
-                            <a href="/company/" class="company">会社情報</a>
+                            <a href="/ailia.ai/company/" class="company">会社情報</a>
                         </li>
                         <li class="lang">
-                            <a href="/ai-application/" class="current" lang="jp">JP</a>
-                            <a href="index_en.html" lang="en">EN</a>
+                            <a href="/dx/" class="current" lang="jp">JP</a>
+                            <a href="/en/dx/" lang="en">EN</a>
                         </li>
                         <li class="contact">
                             <a class="" href="https://ailia.ai/contact/" target="_blank">お問い合わせ</a>
@@ -65,665 +98,710 @@
         </nav>
     </header>
 
-    <main>
-
-        <div id="subNavArea">
-            <a href="#section1" class="subNavTitle">AIアプリケーション</a>
-            <div class="site-menu-inner">
-                <nav class="site-menu">
-                    <ul>
-                        <li><a href="#section2">プロダクト</a></li>
-                        <li><a href="#section4">開発実績</a></li>
-                    </ul>
-                </nav>
-            </div>
+    <nav id="head02">
+        <div class="headinner">
+            <div class="logo"><a href="#" class="logo-top-link"><img src="img/mv_logo.png" alt="ページトップへ戻る"></a></div>
+            <ul class="head02nav">
+                <li class="nav0201"><a href="#sec-function">機能紹介</a></li>
+                <li class="nav0201"><a href="#sec-features">特徴</a></li>
+                <li class="nav0201"><a href="#sec-faq">FAQ</a></li>
+                <li class="navbtn0201"><a class="btn dllink"><span>アプリを使ってみる</span></a></li>
+                <li class="navbtn0202"><a href="#" target="_blank" class="btn hs-cta-trigger-button hs-cta-trigger-button-186855482027"><span>資料ダウンロード</span></a></li>
+            </ul>
         </div>
-
-        <!--あいにゃんチャットボット-->
-        <div id="chatbtn">
-            <div class="chatbtnbox chatopen">
-                <div class="chatbtnwindow">ボク、あいにゃん。アイリアのことならなんでも聞いてくれにゃ。</div>
-                <div class="chara">
-                    <canvas id="avatar" width="256" height="256"></canvas>
-                    <img src="img/chara_sp.png" width="108" height="109" alt="あいにゃん" class="sp" />
-                </div>
-            </div>
-            <div class="btnclose chatclose">閉じる</div>
-            <div class="btnprof profopen">プロフィール</div>
-        </div>
-        <div id="chatwindow">
-            <div class="aichatinner">
-                <!-- チャット部分 -->
-                <div class="logarea">
-                    <div class="loghead">
-                        <div class="logtitle">あいにゃんチャットBOT（自動応答）</div>
-                        <div id="chatclose" class="winclose">閉じる</div>
-                    </div>
-                    <div class="logbody" id="logbody">
-                        <div class="logtext">
-                            <div id="chat"></div>
-                        </div>
-                    </div>
-                </div>
-                <div class="chatarea">
-                    <div class="chatbody">
-                        <form name="chat_form"
-                            action="javascript:chat_api('https://ailia-llm-insight.uw.r.appspot.com/');">
-                            <div class="chatformbox">
-                                <input type="text" name="prompt" id="prompt" size="40"
-                                    placeholder="※ここに質問を入力（例：アイリアについて）">
-                            </div>
-                            <div class="chatbutton">
-                                <button type="button"
-                                    onclick="chat_api('https://ailia-llm-insight.uw.r.appspot.com/')">送信</button>
-                            </div>
-                        </form>
-                    </div>
-                </div>
-            </div>
-        </div>
-        <!-- CHARAPROF -->
-        <div id="profmodal">
-            <div class="profbg"></div>
-            <div class="profwindow">
-                <div class="profinner">
-                    <div class="profclose">閉じる</div>
-                    <div class="pic"><img src="img/chara_detail_pic.png" width="447" height="574" alt="" /></div>
-                    <div class="textarea">
-                        <div class="label">アイリアブランド公式キャラクター</div>
-                        <div class="name">あいにゃん</div>
-                        <div class="text">
-                            未来の世界からやってきた、AIにくわしい謎の生物。「◯◯だにゃ」としゃべるが、ねこではないらしい。アイリアブランドの製品やサービスに関する情報を教えてくれる。 【好きな食べ物】
-                            キャットフード</div>
-                    </div>
-                </div>
-            </div>
-        </div>
+    </nav>
 
 
-
-        <!--本文-->
-
-        <section id="section1">
-            <div class="section-inner1">
-
-                <div class="mv-area">
-                    <img class="mv_pc" src="img/use_case2_notext.png" alt="">
-                    <img class="mv_pc" src="img/use_case1_notext.png" alt="">
-                    <img class="mv_pc" src="img/use_case3_notext.png" alt="">
-                    <img class="mv_mobile" src="img/img_mv_01_sp.png" alt="">
-                    <img class="mv_mobile" src="img/img_mv_02_sp.png" alt="">
-                    <img class="mv_mobile" src="img/img_mv_03_sp.png" alt="">
-                    <!-- <video src="video/ailia_top_page.webm" autoplay loop muted></video> -->
-
-                    <div class="inner-space">
-                        <div class="taglineArea">
-                            <div class="taglineTitle slideIn1">
-                                <h1 class="slideIn-wrap"><span class="inn">AI時代のビジネスをリードする</span></h1>
-                                <h1 class="slideIn-wrap"><span class="inn">アイリアの</span></h1>
-                                <h1 class="slideIn-wrap"><span class="inn">AIアプリケーション事業</span></h1>
-                            </div>
-                            <div class="taglineText">
-                                <p>私たちは、最先端のAI技術を駆使し、様々な業界の課題を解決するアプリケーションを提供しています。長年の研究開発と多様な導入実績により培われた知見を活かし、お客様のビジネスに最適なAIソリューションを提案します。自社プロダクトを通じて、AI導入のハードルを下げ迅速なビジネス変革を支援します。</p>
-                            </div>
-                        </div>
-
-                        <div class="ctaArea">
-                            <ul class="ctaBtn">
-                                <div class="cta-btn"><li><a href="#section2">AIソリューションを見る<span class="arrow"></span></a></li></div>
-                                <div class="cta-btn"><li><a href="#section4">開発実績を見る<span class="arrow"></span></a></li></div>
-                                <div class="cta-btn"><li><a href="#section5">まずはご相談ください<span class="arrow"></span></a></li></div>
-                            </ul>
-                        </div>
-                    </div>
-                </div>
     
-            </div>
-        </section>
 
 
-        <section id="section2">
-            <div class="section-inner2">
+    <div class="hero-wrapper">
+
+        <div class="hero-wrapper-inner">
+
+            <!-- <div id="tsparticles"></div> -->
+
+            <div class="mv-container">
+                <!-- 固定テキスト（スライドしない部分） -->
+                <div class="text-area">
+                    <div class="text-content-static">
+                        <p>機密文書も、一般業務も、ひとつのAIアプリで</p>
+                        <h1>ローカルで<span class="highlight">守る</span>　クラウドで<span class="highlight">広げる</span></h1>
+                    </div>
+                </div>
+
+                <!-- 右側の画像スライダー -->
+                <div class="slider-area">
+                    <div class="slider-contents-wrapper">
+                        <div class="swiper myImageSwiper swiper-container-box">
+                            <div class="swiper-wrapper">
+                                <div class="swiper-slide"><img src="img/mv_01.png" alt="Slide 1"></div>
+                                <div class="swiper-slide"><img src="img/mv_03.png" alt="Slide 3"></div>
+                                <div class="swiper-slide"><img src="img/mv_04.png" alt="Slide 4"></div>
+                                <div class="swiper-slide"><img src="img/mv_02.png" alt="Slide 2"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="swiper-pagination"></div>
+                </div>
+
                 
-
-                <div class="inner-space">
-                    <div class="sectionTitle">
-                        <h2 class="rubby">プロダクトラインナップ</h2>
-                        <h2>PRODUCT LINEUP</h2>
-                    </div>
-                    <div class="category">
-                        <h3>クリエイティブ業界向けAIアプリケーション</h3>
-                        <p>AIでアバターの高度な表現力を実現</p>
-                    </div>
-                    <div class="container">
-                        <div class="products">
-                            <div class="imgBox">
-                                <a href="https://sp-2025.com/mbradio_download" target="_blank"><img src="img/img_mirroredbodyradio.png" alt=""></a>
-                            </div>
-                            
-                            <div class="imgTitle">
-                                <a class="linkbox" href="https://sp-2025.com/mbradio_download" target="_blank"></a>
-                                <h4>Mirrored Body&#0174; Radio</h4>
-                                <p>AIアバター同士の会話が楽しめるアプリ</p>
-                                <div class="imgTag">
-                                    <p>AI</p>
-                                    <p>AI Speech</p>
-                                    <p>AI Voice</p>
-                                    <p>AI アバター</p>
-                                    <p>LLM</p>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="products">
-                            <div class="imgBox">
-                                <a href="https://www.motionportrait.com/indexj.php" target="_blank"><img src="img/img_mp.png" alt=""></a>
-                            </div>
-                            <div class="imgTitle">
-                                <a class="linkbox" href="https://www.motionportrait.com/indexj.php" target="_blank"></a>
-                                <h4>MotionPortrait</h4>
-                                <p>ゲーム業界向け 2Dアバターアニメーション生成</p>
-                                <div class="imgTag">
-                                    <p>VTO</p>
-                                    <p>シミュレーション</p>
-                                    <p>アニメーション</p>
-                                    <p>顔認識</p>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="container">
-                        <div class="products">
-                            <div class="imgBox">
-                                <a href="https://www.ailia.ai/voice?_gl=1*1fpr30e*_gcl_au*MTY2NDcxNDM1Ny4xNzYxNTMzMzU2" target="_blank"><img src="img/img_ai_voice.png" alt=""></a>
-                            </div>
-                            <div class="imgTitle">
-                                <a class="linkbox" href="https://www.ailia.ai/voice?_gl=1*1fpr30e*_gcl_au*MTY2NDcxNDM1Ny4xNzYxNTMzMzU2" target="_blank"></a>
-                                <h4>アイリア AI Voice</h4>
-                                <p>リアルタイム音声合成機能。対話システムに自然な声を</p>
-                                <div class="imgTag">
-                                    <p>AI</p>
-                                    <p>AI Speech</p>
-                                    <p>AI Voice</p>
-                                    <p>音声合成</p>
-                                    <p>通訳</p>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="products">
-                            <div class="imgBox">
-                                <a href="https://www.ailia.ai/speech?_gl=1*1womhzt*_gcl_au*MTY2NDcxNDM1Ny4xNzYxNTMzMzU2" target="_blank"><img src="img/img_ai_speech.png" alt=""></a>
-                            </div>
-                            <div class="imgTitle">
-                                <a class="linkbox" href="https://www.ailia.ai/speech?_gl=1*1womhzt*_gcl_au*MTY2NDcxNDM1Ny4xNzYxNTMzMzU2" target="_blank"></a>
-                                <h4>アイリア AI Speech</h4>
-                                <p>マルチプラットフォーム対応、リアルタイム音声認識機能</p>
-                                <div class="imgTag">
-                                    <p>AI</p>
-                                    <p>オフライン</p>
-                                    <p>音声認識</p>
-                                    <p>Whisper</p>
-                                    <p>AI Speech</p>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                
-                    
-                </div>
-
-                <div class="inner-space">
-                    
-                    <div class="category">
-                        <h3>DX向けAIアプリケーション</h3>
-                        <p>企業変革を加速するDXソリューション</p>
-                    </div>
-                    <div class="container">
-                        <div class="products">
-                            <div class="imgBox">
-                                <a href="https://ailia.ai/dx/" target="_blank"><img src="img/img_DX_insight.png" alt=""></a>
-                            </div>
-                            <div class="imgTitle">
-                                <a class="linkbox" href="https://ailia.ai/dx/" target="_blank"></a>
-                                <h4>アイリア DX Insight</h4>
-                                <p>企業向けAIアプリ集</p>
-                                <div class="imgTag">
-                                    <p>DX</p>
-                                    <p>OCR</p>
-                                    <p>ローカルLLM</p>
-                                    <p>議事録</p>
-                                    <p>文書検索</p>
-                                    <p>翻訳</p>
-                                    <p>要約</p>
-                                    <p>画像生成</p>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="products">
-                            <div class="imgBox unprepared">
-                                <a><img src="img/img_DX_enterprise.png" alt=""></a>
-                                <span class="ComingSoon">Coming Soon</span>
-                            </div>
-                            <div class="imgTitle">
-                                <h4>アイリア DX EnterPrise</h4>
-                                <p>企業向けAI情報検索サービス</p>
-                                <div class="imgTag">
-                                    <p>DX</p>
-                                    <p>OCR</p>
-                                    <p>企業内サーバー</p>
-                                    <p>議事録</p>
-                                    <p>文書検索</p>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="inner-space">
-                    <div class="category">
-                        <h3>イベント、小売店向けAIエージェント</h3>
-                        <p>顧客体験を革新するAIエージェント</p>
-                    </div>
-                    <div class="container">
-                        <div class="products">
-                            <div class="imgBox">
-                                <a href="https://blog.ailia.ai/pickup/ailia-ai-agent-01/?_gl=1*s4dqi8*_gcl_au*MTgwNDUzMjg2Mi4xNzUwMzA1NTIz*_ga*MjA0NTU3ODQyMS4xNzM1MTA3NDY1*_ga_EH48YWQFFH*czE3NTU2NjgxMDAkbzk4JGcxJHQxNzU1NjY4MjU2JGo1NiRsMCRoMA.." target="_blank"><img src="img/img_ainyan_agent.png" alt=""></a>
-                            </div>
-                            <div class="imgTitle">
-                                <a class="linkbox" href="https://blog.ailia.ai/pickup/ailia-ai-agent-01/?_gl=1*s4dqi8*_gcl_au*MTgwNDUzMjg2Mi4xNzUwMzA1NTIz*_ga*MjA0NTU3ODQyMS4xNzM1MTA3NDY1*_ga_EH48YWQFFH*czE3NTU2NjgxMDAkbzk4JGcxJHQxNzU1NjY4MjU2JGo1NiRsMCRoMA.." target="_blank"></a>
-                                <h4>あいにゃん</h4>
-                                <p>高性能ぬいぐるみロボットAIエージェント</p>
-                                <div class="imgTag">
-                                    <p>AIエージェント</p>
-                                    <p>対話型AI</p>
-                                    <p>STT</p>
-                                    <p>LLM</p>
-                                    <p>RAG</p>
-                                    <p>TTS</p>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-
             </div>
-            
-        </section>
 
-        <section id="section3">
-            <div class="section-inner3">
-                <div class="inner-space">
-                    <div class="sectionTitle">
-                        <h2 class="rubby">ラボ</h2>
-                        <h2>LABORATORY</h2>
+            <!-- テキストスライダーを hero-wrapper 直下に置き、絶対配置で左側に重ねる -->
+            <div class="swiper myTextSwiper">
+                <div class="swiper-wrapper">
+                    <div class="swiper-slide text-content">
+                        <h2>機密文書を社外に出さずRAGで精度を向上</h2>
+                        <a href="https://ailia-ai.github.io/ailia-dx-insight/ja/RAG.html" class="btn-modern" target="_blank"><span>RAGについて詳しく見る</span></a>
                     </div>
-                    <div class="category">
-                        <h3>R&D</h3>
-                        <p>実用可能なR&Dアプリケーション</p>
+                    <div class="swiper-slide text-content">
+                        <h2>機密会議の議事録を完全ローカルで</h2>
+                        <a href="https://ailia-ai.github.io/ailia-dx-insight/ja/Recording.html" class="btn-modern" target="_blank"><span>議事録について詳しく見る</span></a>
                     </div>
-
-                    <div class="container">
-                        <div class="products">
-                            <div class="imgBox">
-                                <img src="img/img_mocap.png" alt="">
-                            </div>
-                            <div class="imgTitle">
-                                <h4>Motion Capture 3D</h4>
-                                <p>動画から3Dモーション生成</p>
-                                <div class="imgTag">
-                                    <p>AI</p>
-                                    <p>3D</p>
-                                    <p>モーション生成</p>
-                                    <p>トラッキング</p>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="products">
-                            <div class="imgBox">
-                                <img src="img/img_ailiasdk_hair.png" alt="">
-                            </div>
-                            <div class="imgTitle">
-                                <h4>ailia SDK:HAIR STYLE & VIDEO GENERATOR</h4>
-                                <p>ヘアスタイルやヘアカラーを自在に生成</p>
-                                <div class="imgTag">
-                                    <p>生成AI</p>
-                                    <p>シミュレーション</p>
-                                    <p>VTO</p>
-                                </div>
-                            </div>
-                        </div>
+                    <div class="swiper-slide text-content">
+                        <h2>画像・音声を端末内で検索</h2>
+                        <a href="https://ailia-ai.github.io/ailia-dx-insight/ja/SearchImage.html" class="btn-modern" target="_blank"><span>画像・音声検索について詳しく見る</span></a>
+                    </div>
+                    <div class="swiper-slide text-content">
+                        <h2>資料に使う画像を生成</h2>
+                        <a href="https://ailia-ai.github.io/ailia-dx-insight/ja/GenerateImage.html" class="btn-modern" target="_blank"><span>画像生成について詳しく見る</span></a>
                     </div>
                 </div>
             </div>
-        </section>
 
-        <section id="section4">
-            <div class="section-inner4">
-                <div class="inner-space">
-                    <div class="sectionTitle">
-                        <h2 class="rubby">開発実績</h2>
-                        <h2>WORKS</h2>
-                    </div>
+        </div>
+
+        <div class="swiper-button-prev"></div>
+        <div class="swiper-button-next"></div>
+
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/tsparticles@2.11.1/tsparticles.bundle.min.js"></script>
+    <script src="js/main.js"></script>
+
+
+
+    <!--あいにゃんチャットボット-->
+    <div id="chatbtn">
+        <div class="chatbtnbox chatopen">
+            <div class="chatbtnwindow">ボク、あいにゃん。アイリアのことならなんでも聞いてくれにゃ。</div>
+            <div class="chara">
+                <canvas id="avatar" width="256" height="256"></canvas>
+                <img src="img/chara_sp.png" width="108" height="109" alt="あいにゃん" class="sp" />
+            </div>
+        </div>
+        <div class="btnclose chatclose">閉じる</div>
+        <div class="btnprof profopen">プロフィール</div>
+    </div>
+    <div id="chatwindow">
+        <div class="aichatinner">
+            <!-- チャット部分 -->
+            <div class="logarea">
+                <div class="loghead">
+                    <div class="logtitle">あいにゃんチャットBOT（自動応答）</div>
+                    <div id="chatclose" class="winclose">閉じる</div>
                 </div>
-                <div class="lineupslide-area">
-                    <div class="lineupslide-warap">
-                        <ul class="lineupslide">
-                            <li><a href="https://www.axell.co.jp/business/case/detail_08.html" target="_blank">
-                                <div class="thumb"><img src="img/lineup_thumb01.jpg"
-                                        alt="" /></div>
-                                <div class="textarea">
-                                    <div class="label">パートナーモビリティ <br>× アイリアSDK</div>
-                                    <div class="text">自律走行・遠隔制御向けの「映像認識AI」「アプリケーション」開発に協力</div>
-                                </div>
-                            </a></li>
-                            <li><a href="https://www.axell.co.jp/business/case/detail_01.html" target="_blank">
-                                <div class="thumb"><img src="img/lineup_thumb02.jpg"
-                                        alt="" /></div>
-                                <div class="textarea">
-                                    <div class="label">CLIP STUDIO PAINT for Galaxy <br>× アイリアSDK</div>
-                                    <div class="text">解像度変更や画像拡大によるジャギーを大幅に軽減</div>
-                                </div>
-                            </a></li>
-
-                            <li><a href="https://www.axell.co.jp/business/case/detail_04.html"
-                                target="_blank">
-                                <div class="thumb"><img src="img/lineup_thumb06.jpg"
-                                        alt="" /></div>
-                                <div class="textarea">
-                                    <div class="label">次世代車載機のPoC <br>× AIソリューション</div>
-                                    <div class="text">最新のディープラーニング技術で、ドライバーの状態を感知する高度な「見守り機能」を実現</div>
-                                </div>
-                            </a></li>
-                            <li class="mobile-hidden"><a href="https://www.axell.co.jp/business/case/detail_03.html"
-                                target="_blank">
-                                <div class="thumb"><img src="img/lineup_thumb07.jpg"
-                                        alt="" /></div>
-                                <div class="textarea">
-                                    <div class="label">DEEP∞ × ailia AI showcase</div>
-                                    <div class="text">DEEP∞（ディープインフィニティ）で気軽にAI機能を体感</div>
-                                </div>
-                            </a></li>
-                            <li class="mobile-hidden"><a href="https://www.axell.co.jp/business/case/detail_02.html"
-                                target="_blank">
-                                <div class="thumb"><img src="img/lineup_thumb08.jpg"
-                                        alt="" /></div>
-                                <div class="textarea">
-                                    <div class="label">CLIP STUDIO PAINT <br>× アイリアSDK</div>
-                                    <div class="text">クロスプラットフォームでGPUを使用した高速推論基盤を提供</div>
-                                </div>
-                            </a></li>
-                            <li class="mobile-hidden"><a href="https://ailia.ai/case/blueing/" target="_blank">
-                                <div class="thumb"><img src="img/lineup_thumb09.jpg"
-                                        alt="" /></div>
-                                <div class="textarea">
-                                    <div class="label">JFA サッカー文化創造拠点<br>「blue-ing!」</div>
-                                    <div class="text">最新技術を駆使した次世代型体験コンテンツへのAI実装</div>
-                                </div>
-                            </a></li>
-                        </ul>
-                        <ul class="lineupslide disappear">
-                            <li><a href="https://www.axell.co.jp/business/case/detail_08.html" target="_blank">
-                                <div class="thumb"><img src="img/lineup_thumb01.jpg"
-                                        alt="" /></div>
-                                <div class="textarea">
-                                    <div class="label">パートナーモビリティ <br>× アイリアSDK</div>
-                                    <div class="text">自律走行・遠隔制御向けの「映像認識AI」「アプリケーション」開発に協力</div>
-                                </div>
-                            </a></li>
-                            <li><a href="https://www.axell.co.jp/business/case/detail_01.html" target="_blank">
-                                <div class="thumb"><img src="img/lineup_thumb02.jpg"
-                                        alt="" /></div>
-                                <div class="textarea">
-                                    <div class="label">CLIP STUDIO PAINT for Galaxy <br>× アイリアSDK</div>
-                                    <div class="text">解像度変更や画像拡大によるジャギーを大幅に軽減</div>
-                                </div>
-                            </a></li>
-                            
-                            <li class="lineupmore"><a href="https://www.axell.co.jp/business/case/detail_04.html"
-                                target="_blank">
-                                <div class="thumb"><img src="img/lineup_thumb06.jpg"
-                                        alt="" /></div>
-                                <div class="textarea">
-                                    <div class="label">次世代車載機のPoC <br>× AIソリューション</div>
-                                    <div class="text">最新のディープラーニング技術で、ドライバーの状態を感知する高度な「見守り機能」を実現</div>
-                                </div>
-                            </a></li>
-                            <li class="lineupmore"><a href="https://www.axell.co.jp/business/case/detail_03.html"
-                                target="_blank">
-                                <div class="thumb"><img src="img/lineup_thumb07.jpg"
-                                        alt="" /></div>
-                                <div class="textarea">
-                                    <div class="label">DEEP∞ × ailia AI showcase</div>
-                                    <div class="text">DEEP∞（ディープインフィニティ）で気軽にAI機能を体感</div>
-                                </div>
-                            </a></li>
-                            <li class="lineupmore"><a href="https://www.axell.co.jp/business/case/detail_02.html"
-                                target="_blank">
-                                <div class="thumb"><img src="img/lineup_thumb08.jpg"
-                                        alt="" /></div>
-                                <div class="textarea">
-                                    <div class="label">CLIP STUDIO PAINT <br>× アイリアSDK</div>
-                                    <div class="text">クロスプラットフォームでGPUを使用した高速推論基盤を提供</div>
-                                </div>
-                            </a></li>
-                            <li><a href="https://ailia.ai/case/blueing/" target="_blank">
-                                <div class="thumb"><img src="img/lineup_thumb09.jpg"
-                                        alt="" /></div>
-                                <div class="textarea">
-                                    <div class="label">JFA サッカー文化創造拠点<br>「blue-ing!」</div>
-                                    <div class="text">最新技術を駆使した次世代型体験コンテンツへのAI実装</div>
-                                </div>
-                            </a></li>
-                        </ul>
-                        <a href="#" class="load-more-btn">MORE<span class="plus"></span></a>
-                        <a href="https://www.axell.co.jp/business/case/" target="_blank" class="view-more-link">VIEW MORE<span class="arrow-side"></span></a>
-                        <a href="#" class="load-less-btn">MORE<span class="minus"></span></a>
+                <div class="logbody" id="logbody">
+                    <div class="logtext">
+                        <div id="chat"></div>
                     </div>
                 </div>
             </div>
-        </section>
-        <div class="track-records">
-            <div class="track-records-title">
-                <h2>導入実績企業</h2>
-            </div>
-            <div class="logo-area">
-                <div class="logo-area-wrap">
-                    <ul class="logo-list">
-                        <li class="logos"><img src="img/img_logo_ask.png" alt=""></li>
-                        <li class="logos"><img src="img/img_logo_celsys.png" alt=""></li>
-                        <li class="logos"><img src="img/img_logo_kel.png" alt=""></li>
-                        <li class="logos"><img src="img/img_logo_konicaminolta.png" alt=""></li>
-                        <li class="logos"><img src="img/img_logo_radius5.png" alt=""></li>
-                        <li class="logos"><img src="img/img_logo_randido.png" alt=""></li>
-                    </ul>
-                    <ul class="logo-list">
-                        <li class="logos"><img src="img/img_logo_ask.png" alt=""></li>
-                        <li class="logos"><img src="img/img_logo_celsys.png" alt=""></li>
-                        <li class="logos"><img src="img/img_logo_kel.png" alt=""></li>
-                        <li class="logos"><img src="img/img_logo_konicaminolta.png" alt=""></li>
-                        <li class="logos"><img src="img/img_logo_radius5.png" alt=""></li>
-                        <li class="logos"><img src="img/img_logo_randido.png" alt=""></li>
-                    </ul>
+            <div class="chatarea">
+                <div class="chatbody">
+                    <form name="chat_form"
+                        action="javascript:chat_api('https://ailia-llm-insight.uw.r.appspot.com/');">
+                        <div class="chatformbox">
+                            <input type="text" name="prompt" id="prompt" size="40"
+                                placeholder="※ここに質問を入力（例：アイリアについて）">
+                        </div>
+                        <div class="chatbutton">
+                            <button type="button"
+                                onclick="chat_api('https://ailia-llm-insight.uw.r.appspot.com/')">送信</button>
+                        </div>
+                    </form>
                 </div>
             </div>
         </div>
-
-
-        <section id="section5">
-            <div class="section-inner5">
-                <div class="inner-space">
-                    <div class="sectionTitle">
-                        <h2 class="rubby">AI導入のご相談・お問い合わせ</h2>
-                        <h2>CONTACT US</h2>
-                    </div>
-                    <div class="contact-area">
-                        <div class="contact-left">
-                            <div class="contact-text">
-                                <p>AIアプリケーションに関する質問、プロダクト<br>導入検討、アイリアSDK活用相談など、お気軽<br>にお問合せください。</p>
-                            </div>
-                            <div class="contact-img">
-                                <!-- <img src="img/img_contact.png" alt=""> -->
-                            </div>
-                        </div>
-                        <div class="contact-right">
-                            <script charset="utf-8" type="text/javascript" src="//js-na2.hsforms.net/forms/embed/v2.js"></script>
-                            <script>
-                            hbspt.forms.create({
-                                portalId: "19700338",
-                                formId: "43006080-09e2-4c52-9fb0-181e2225b100",
-                                region: "na2"
-                            });
-                            </script>
-                        </div>
-                    </div>
-                    <div id="page-bottom-sentinel"></div>
+    </div>
+    <!-- CHARAPROF -->
+    <div id="profmodal">
+        <div class="profbg"></div>
+        <div class="profwindow">
+            <div class="profinner">
+                <div class="profclose">閉じる</div>
+                <div class="pic"><img src="img/chara_detail_pic.png" width="447" height="574" alt="" /></div>
+                <div class="textarea">
+                    <div class="label">アイリアブランド公式キャラクター</div>
+                    <div class="name">あいにゃん</div>
+                    <div class="text">
+                        未来の世界からやってきた、AIにくわしい謎の生物。「◯◯だにゃ」としゃべるが、ねこではないらしい。アイリアブランドの製品やサービスに関する情報を教えてくれる。 【好きな食べ物】
+                        キャットフード</div>
                 </div>
             </div>
-            
-        </section>
-        <!-- FOOTER -->
-        <footer>
-
-            <div class="cw">
-                <div class="wrap">
-                    <div class="left">
-                        <div class="col">
-                            <a href="/">アイリアAIシリーズ</a>
-                            <a href="/dx/">アイリア DX Insight</a>
-                            <a href="/sdk/">アイリア SDK</a>
-                            <a href="https://www.ailia.ai/voice">アイリア AI VOICE</a>
-                            <a href="https://www.ailia.ai/speech">アイリア AI SPEECH</a>
-                            <a href="/embedded/">アイリア Embedded AI</a>
-                        </div>
-                        <div class="col">
-                            <a href="/ai-computing/">AIコンピューティング</a>
-                            <a href="/ai-computing/ai-deeplearning-acceleration/">AI・深層学習向け高速化</a>
-                            <a href="/ai-computing/embedded-acceleration/">組込み高速化</a>
-                            <a href="/ai-computing/image-processing-acceleration/">画像処理高速化</a>
-                            <a href="/ai-computing/gpu-acceleration/">GPU向け高速化</a>
-                        </div>
-                        <div class="col">
-                            <a href="https://blog.ailia.ai/pickup/ailia-ai-agent-01/">AIアプリケーション</a>
-                            <a href="https://blog.ailia.ai/pickup/ailia-ai-agent-01/">AIエージェント</a>
-                        </div>
-                        <div class="col">
-                            <a href="/company/">会社情報</a>
-                            <a href="https://www.axell.co.jp/browser/">利用規約</a>
-                            <a href="https://www.axell.co.jp/privacy/">プライバシーポリシー</a>
-                        </div>
-                    </div>
-                    <div class="right">
-                        <p class="company">アイリア株式会社</p>
-                        <p class="address">〒150-0032　東京都渋谷区鶯谷町19-22　塗装会館5F</p>
-                        <p class="btnWrap">
-                            <a class="btn btnContact" href="https://ailia.ai/contact/" target="_blank">
-                                <span class="icon"><img src="img/common/icon_contact.svg" alt=""></span>
-                                <span class="label">お問い合わせ</span>
-                            </a>
-                        </p>
-                    </div>
-                </div>
-
-                <div class="bannerArea">
-                    <a href="https://blog.ailia.ai/" target="_blank">
-                        <img src="img/common/footer_banner_01.webp" alt="AIでしごとするなら「AI専門メディア」">
-                    </a>
-                    <a href="https://ailia.ai/sdk/" target="_blank">
-                        <img src="img/common/footer_banner_02.webp" alt="ソフトウェア開発きっとアイリアSDK">
-                    </a>
-
-                </div>
-
-            </div>
-            <p class="copyright">Copyright &copy; アイリア株式会社 / 株式会社アクセル</p>
-        </footer>
-
-        <div class="scroll_down">
-            <a href="#">Scroll</a>
         </div>
+    </div>
 
+
+
+
+
+    <section class="section-wrapper bg-lightblue">
+        <div class="section-inner bg-white youtube-link">
+                <a class="dllink dl-card p-internal-container">
+                <p class="dl-card-title">評価版を無料ダウンロード</p>
+                <div class="p-internal-btn">
+                    <span class="link-btn">DX Insightを使ってみる</span>
+                </div>
+                <div class="trust-strip">
+                    <span><span class="check">✓</span> 1年間 無償評価ライセンス</span>
+                    <span><span class="check">✓</span> Windows / macOS対応</span>
+                    <span><span class="check">✓</span> GPU不要・8GB RAM〜</span>
+                </div>
+            </a>
+            <div class="video-wrapper">
+                <div class="accent-box">
+                    <div class="iframe-container">
+                        <iframe src="https://www.youtube.com/embed/jGhKwrF3by8" title="ailia DX Insight Promotion Video (Japanese)" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <section id="sec-function" class="section-wrapper function">
         
-       
+        <div class="function-top">
+            <div class="section-title">
+                <h2>FUNCTION</h2>
+                <h1>機密業務はローカルLLMで、<br class="sp-br">一般業務はクラウドLLMで。</h1>
+            </div>
+            <div class="section-desc">
+                <p>「DX Insight」は、社外秘データはローカルLLMですべて端末内で処理、<br>一般業務はChatGPT・Claude・Geminiから最適なモデルを選択——<br>機密度に応じてAIを使い分けられる統合AIアプリです。</p>
+                <p style="margin-top: 1em;">金融・医療・法務・研究開発の機密業務から、日々のドキュメント作成まで。<br>機密会議の議事録、社外秘文書の翻訳、画像検索もひとつの画面で完結します。</p>
+            </div>
+            <div class="function-tag">
+                <ul>
+                    <li><svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="#000000"><path d="M240-400h320v-80H240v80Zm0-120h480v-80H240v80Zm0-120h480v-80H240v80ZM80-80v-720q0-33 23.5-56.5T160-880h640q33 0 56.5 23.5T880-800v480q0 33-23.5 56.5T800-240H240L80-80Zm126-240h594v-480H160v525l46-45Zm-46 0v-480 480Z"/></svg>チャット</li>
+                    <li><svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="#000000"><path d="M200-800v241-1 400-640 200-200Zm0 720q-33 0-56.5-23.5T120-160v-640q0-33 23.5-56.5T200-880h320l240 240v100q-19-8-39-12.5t-41-6.5v-41H480v-200H200v640h241q16 24 36 44.5T521-80H200Zm531-149q29-29 29-71t-29-71q-29-29-71-29t-71 29q-29 29-29 71t29 71q29 29 71 29t71-29ZM864-40 756-148q-21 14-45.5 21t-50.5 7q-75 0-127.5-52.5T480-300q0-75 52.5-127.5T660-480q75 0 127.5 52.5T840-300q0 26-7 50.5T812-204L920-96l-56 56Z"/></svg>RAG</li>
+                    <li><svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="#000000"><path d="m476-80 182-480h84L924-80h-84l-43-122H603L560-80h-84ZM160-200l-56-56 202-202q-35-35-63.5-80T190-640h84q20 39 40 68t48 58q33-33 68.5-92.5T484-720H40v-80h280v-80h80v80h280v80H564q-21 72-63 148t-83 116l96 98-30 82-122-125-202 201Zm468-72h144l-72-204-72 204Z"/></svg>翻訳</li>
+                </ul>
+                <ul>
+                    <li><svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="#000000"><path d="m798-322-62-62q44-41 69-97t25-119q0-63-25-118t-69-96l62-64q56 53 89 125t33 153q0 81-33 153t-89 125ZM670-450l-64-64q18-17 29-38.5t11-47.5q0-26-11-47.5T606-686l64-64q32 29 50 67.5t18 82.5q0 44-18 82.5T670-450Zm-310 10q-66 0-113-47t-47-113q0-66 47-113t113-47q66 0 113 47t47 113q0 66-47 113t-113 47ZM40-120v-112q0-33 17-62t47-44q51-26 115-44t141-18q77 0 141 18t115 44q30 15 47 44t17 62v112H40Zm80-80h480v-32q0-11-5.5-20T580-266q-36-18-92.5-36T360-320q-71 0-127.5 18T140-266q-9 5-14.5 14t-5.5 20v32Zm296.5-343.5Q440-567 440-600t-23.5-56.5Q393-680 360-680t-56.5 23.5Q280-633 280-600t23.5 56.5Q327-520 360-520t56.5-23.5ZM360-600Zm0 400Z"/></svg>議事録作成</li>
+                    <li><svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="#000000"><path d="M200-120q-33 0-56.5-23.5T120-200v-560q0-33 23.5-56.5T200-840h560q33 0 56.5 23.5T840-760v560q0 33-23.5 56.5T760-120H200Zm0-80h560v-560H200v560Zm40-80h480L570-480 450-320l-90-120-120 160Zm-40 80v-560 560Zm182.5-377.5Q400-595 400-620t-17.5-42.5Q365-680 340-680t-42.5 17.5Q280-645 280-620t17.5 42.5Q315-560 340-560t42.5-17.5Z"/></svg>画像生成</li>
+                    <li><svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="#000000"><path d="M560-131v-82q90-26 145-100t55-168q0-94-55-168T560-749v-82q124 28 202 125.5T840-481q0 127-78 224.5T560-131ZM120-360v-240h160l200-200v640L280-360H120Zm440 40v-322q47 22 73.5 66t26.5 96q0 51-26.5 94.5T560-320ZM400-606l-86 86H200v80h114l86 86v-252ZM300-480Z"/></svg>音声合成</li>
+                </ul>
+            </div>
+        </div>
+        <div class="function-card-grid">
+            <div class="function-card">
+                <h1 class="function-card-title">AIチャット</h1>
+                <div class="function-card-llm">
+                    <p>ローカルLLM: Gemma3、Gemma3N<br>クラウドLLM: ChatGPT、Claude、Gemini、Azure OpenAI</p>
+                </div>
+                <p class="function-card-desc">メールのドラフト、契約書の確認、技術仕様書の検索——ファイルや画像を読み込んでの対話や、フォルダ単位のRAGで日常業務がスムーズに。機密度に応じてローカルLLMとクラウドLLMを使い分けられます。</p>
+                <div class="function-card-points">
+                    <span><span class="card-point-icon">■</span>チャット</span>
+                    <span><span class="card-point-icon">■</span>RAG</span>
+                </div>
+            </div>
+            <div class="function-card">
+                <h1 class="function-card-title">AIサーチ</h1>
+                <div class="function-card-llm">
+                    <p>ローカルLLM: Gemma3、Gemma3N<br>クラウドLLM: ChatGPT、Claude、Gemini、Azure OpenAI</p>
+                </div>
+                <p class="function-card-desc">画像や音声は、ファイル名やタグがなければ検索できない——そんな課題を解決。キーワードを入力すれば、AIが画像の内容や音声の特徴を理解して該当するファイルを見つけ出します。機密性の高い画像と音声もローカルで安全に扱えます。</p>
+                <div class="function-card-points">
+                    <span><span class="card-point-icon">■</span>画像検索</span>
+                    <span><span class="card-point-icon">■</span>音声検索</span>
+                </div>
+            </div>
+            <div class="function-card">
+                <h1 class="function-card-title">AIドキュメント</h1>
+                <div class="function-card-llm">
+                    <p>ローカルLLM: Gemma3、Gemma3N<br>クラウドLLM: ChatGPT、Claude、Gemini、Azure OpenAI</p>
+                </div>
+                <p class="function-card-desc">長文要約、翻訳、文章校正、OCRによるテキスト抽出をひとつのツールで完結。翻訳はPDF2PDFに対応し、レイアウトを保持したまま多言語化できます。ローカルLLM対応で、社外秘の文書も外部送信なしに処理可能です。</p>
+                <div class="function-card-points">
+                    <span><span class="card-point-icon">■</span>テキスト要約</span>
+                    <span><span class="card-point-icon">■</span>テキスト翻訳</span>
+                    <span><span class="card-point-icon">■</span>書類 OCR</span>
+                </div>
+            </div>
+            <div class="function-card">
+                <h1 class="function-card-title">AIオフィス</h1>
+                <div class="function-card-llm">
+                    <p>ローカルで動作: Whisper Large V3 Turbo、SenseVoice</p>
+                </div>
+                <p class="function-card-desc">会議中の発言を話者ごとに分離して自動で書き起こし、終了と同時に議事録が完成。既存の録音ファイルからの議事録作成にも対応し、英語翻訳も可能です。音声認識はローカルで動作するため、機密性の高い会議でも安心です。</p>
+                <div class="function-card-points">
+                    <span><span class="card-point-icon">■</span>議事録作成</span>
+                    <span><span class="card-point-icon">■</span>話者分離</span>
+                </div>
+            </div>
+            <div class="function-card">
+                <h1 class="function-card-title">AIクリエイティブ</h1>
+                <div class="function-card-llm">
+                    <p>クラウドで動作: OpenAI dall-e-3、OpenAI gpt-image-1、Google Gemini 2.5 Flash</p>
+                </div>
+                <p class="function-card-desc">テキスト入力から画像を生成し、編集で思い通りに仕上げます。dall-e-3、gpt-image-1、Gemini 2.5 Flashから用途に合わせてモデルを選べます。日本語対応のリアルタイム音声合成も搭載し、ナレーション制作まで一気通貫です。</p>
+                <div class="function-card-points">
+                    <span><span class="card-point-icon">■</span>画像生成</span>
+                    <span><span class="card-point-icon">■</span>音声合成</span>
+                </div>
+            </div>
+        </div>
+    </section>
 
-        <!-- <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-        <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollToPlugin.min.js"></script>
-        <script src="js/scroll-snap.js"></script> -->
-        <script src="js/side-inn.js"></script>
-        <script src="js/main.js"></script>
-        <script src="js/scroll_subnav.js"></script>
-        <script>
-            document.addEventListener('DOMContentLoaded', function() {
-                const loadMoreBtn = document.querySelector('.load-more-btn');
-                const loadLessBtn = document.querySelector('.load-less-btn'); // 閉じるボタンを取得
-                const slideWrap = document.querySelector('.lineupslide-warap');
 
-                // 「もっと見る」ボタンの処理
-                if (loadMoreBtn && slideWrap) {
-                    loadMoreBtn.addEventListener('click', function(event) {
-                        event.preventDefault(); 
-                        slideWrap.classList.add('is-expanded');
-                    });
-                }
+    <section class="section-wrapper bg-lightblue">
+        <div class="section-inner bg-white">
+                <a class="dllink dl-card p-internal-container">
+                <p class="dl-card-title">評価版を無料ダウンロード</p>
+                <div class="p-internal-btn">
+                    <span class="link-btn">DX Insightを使ってみる</span>
+                </div>
+                <div class="trust-strip">
+                    <span><span class="check">✓</span> 1年間 無償評価ライセンス</span>
+                    <span><span class="check">✓</span> Windows / macOS対応</span>
+                    <span><span class="check">✓</span> GPU不要・8GB RAM〜</span>
+                </div>
+            </a>
+        </div>
+    </section>
 
-                // 「閉じる」ボタンの処理
-                if (loadLessBtn && slideWrap) {
-                    loadLessBtn.addEventListener('click', function(event) {
-                        event.preventDefault();
-                        slideWrap.classList.remove('is-expanded');
-                    });
-                }
+    <section id="sec-features" class="section-wrapper features">
+        <div class="section-top">
+            <div class="section-title">
+                <h2>FEATURES</h2>
+                <h1>DX Insightが選ばれる理由</h1>
+            </div>
+        </div>
+        <div class="section-inner feature-main">
+            <div class="feature-container">
+                <div class="feature-container-box red">
+                    <svg id="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960" width="48px" height="48px" fill="currentColor">
+                        <path d="M480-80q-139-35-229.5-159.5T160-516v-244l320-120 320 120v244q0 152-90.5 276.5T480-80Zm0-84q104-33 172-132t68-220v-189l-240-90-240 90v189q0 121 68 220t172 132Zm0-156q-50 0-85-35t-35-85q0-50 35-85t85-35q50 0 85 35t35 85q0 50-35 85t-85 35Zm0-80q17 0 28.5-11.5T520-440q0-17-11.5-28.5T480-480q-17 0-28.5 11.5T440-440q0 17 11.5 28.5T480-400Zm0-80Z"/>
+                    </svg>
+                    <h1>機密も扱える</h1>
+                </div>
+                <div class="feature-container-desc">
+                    <p>社外秘データもローカルLLMなら<br>端末内で完結して処理。クラウドに<br>出せない情報もAIで扱える。</p>
+                </div>
+            </div>
+            <div class="feature-container">
+                <div class="feature-container-box green">
+                    <svg id="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960" width="48px" height="48px" fill="currentColor">
+                        <path d="M280-240q-33 0-56.5-23.5T200-320v-80h80v80h400v-400h-80v-80h80q33 0 56.5 23.5T760-720v400q0 33-23.5 56.5T680-240H280Zm-120-80v-80h80v80h-80Zm0-160v-80h80v80h-80Zm0-160v-80h80v80h-80Zm160 320v-80h80v80h-80Zm0-320v-80h80v80h-80ZM240-480h280L400-600h-40l-80 80-40-40-80 80Zm280-160q25 0 42.5-17.5T580-700q0-25-17.5-42.5T520-760q-25 0-42.5 17.5T460-700q0 25 17.5 42.5T520-640ZM240-160v-80q0-33 23.5-56.5T320-320h240q33 0 56.5 23.5T640-240v80q0 33-23.5 56.5T560-80H320q-33 0-56.5-23.5T240-160Zm80 0h240v-80H320v80Zm120-40Z"/>
+                    </svg>
+                    <h1>業務で選べる</h1>
+                </div>
+                <div class="feature-container-desc">
+                    <p>ChatGPT、Claude、Gemini、<br>ローカルLLM。タスクや機密度に<br>応じて最適なAIを使い分け。</p>
+                </div>
+            </div>
+            <div class="feature-container">
+                <div class="feature-container-box purple">
+                    <svg id="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960" width="48px" height="48px" fill="currentColor">
+                        <path d="M480-80q-83 0-156-31.5T197-197q-54-54-85.5-127T80-480q0-83 31.5-156T197-763q54-54 127-85.5T480-880q83 0 156 31.5T763-763q54 54 85.5 127T880-480q0 83-31.5 156T763-197q-54 54-127 85.5T480-80Zm0-80q134 0 227-93t93-227q0-134-93-227t-227-93q-134 0-227 93t-93 227q0 134 93 227t227 93Zm-43-183 226-227-56-56-170 170-85-85-57 57 142 141Zm43-137Z"/>
+                    </svg>
+                    <h1>導入しやすい</h1>
+                </div>
+                <div class="feature-container-desc">
+                    <p>1年間無料で利用できる<br>評価ライセンス付き。<br>ローカルLLMはAPI料金も不要。</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section-wrapper security">
+        <div class="section-inner">
+            <div class="section-top">
+                <div class="section-title">
+                    <h2>SECURITY</h2>
+                    <h1>ローカルLLMで<br class="sp-br">セキュアな環境構築</h1>
+                </div>
+                <div class="section-desc">
+                    <p>APIキーがなくてもローカルLLMを使用可能。<br>社外に出せない機密情報でも、インターネット接続不要でAIが活用可能です。</p>
+                </div>
+            </div>
+        
+            <div class="security-main">
+                <div class="security-container-box">
+                    <h1>企業ドキュメント</h1>
+                    <p>社内の重要な<br>情報源となる文書類</p>
+                </div>
+                <span class="arrow-triangle"></span>
+                <div class="security-container-box">
+                    <h1>AIインデックス作成</h1>
+                    <p>オフラインで<br>ドキュメントを<br>分析・整理</p>
+                </div>
+                <span class="arrow-triangle"></span>
+                <div class="security-container-box">
+                    <h1>AI検索</h1>
+                    <p>オフラインで<br>関連情報を抽出</p>
+                </div>
+                <span class="arrow-triangle"></span>
+                <div class="security-container-box">
+                    <h1>回答生成</h1>
+                    <p>オフラインの<br>ローカルLLMで回答生成</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="sec-compare" class="section-wrapper bg-lightblue">
+        <div class="section-top">
+            <div class="section-title">
+                <h2>COMPARE</h2>
+                <h1>オフィス連携型AIとの違い</h1>
+            </div>
+            <div class="section-desc">
+                <p>オフィスソフト連携型AIアシスタントは、すべてクラウド処理が前提。<br>機密情報は扱えず、LLMも選べません。</p>
+            </div>
+        </div>
+        <div class="section-inner compare-inner">
+            <div class="compare-scroll-wrapper">
+                <table class="compare-table">
+                    <thead>
+                        <tr>
+                            <th class="compare-th compare-th-label">項目</th>
+                            <th class="compare-th compare-th-insight">DX Insight</th>
+                            <th class="compare-th compare-th-other">オフィスソフト連携型<br>AIアシスタント</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="compare-tr">
+                            <td class="compare-td compare-td-label">機密度による使い分け</td>
+                            <td class="compare-td compare-td-insight"><span class="compare-check">✓ 対応</span><br>ローカル / クラウドを選択</td>
+                            <td class="compare-td compare-td-other compare-td-na">ー</td>
+                        </tr>
+                        <tr class="compare-tr">
+                            <td class="compare-td compare-td-label">機密情報の扱い</td>
+                            <td class="compare-td compare-td-insight"><span class="compare-check">✓ 完全ローカル</span><br>ローカルLLM利用時</td>
+                            <td class="compare-td compare-td-other">クラウド送信必須</td>
+                        </tr>
+                        <tr class="compare-tr">
+                            <td class="compare-td compare-td-label">オフライン動作</td>
+                            <td class="compare-td compare-td-insight"><span class="compare-check">✓</span> 対応</td>
+                            <td class="compare-td compare-td-other compare-td-na">ー</td>
+                        </tr>
+                        <tr class="compare-tr">
+                            <td class="compare-td compare-td-label">複数LLMの切替</td>
+                            <td class="compare-td compare-td-insight"><span class="compare-check">✓</span> ローカル ＋ 4社</td>
+                            <td class="compare-td compare-td-other">1社固定</td>
+                        </tr>
+                        <tr class="compare-tr">
+                            <td class="compare-td compare-td-label">社内文書RAG</td>
+                            <td class="compare-td compare-td-insight"><span class="compare-check">✓</span> フォルダ単位・ローカル</td>
+                            <td class="compare-td compare-td-other">△ クラウド保存前提</td>
+                        </tr>
+                        <tr class="compare-tr">
+                            <td class="compare-td compare-td-label">議事録作成</td>
+                            <td class="compare-td compare-td-insight"><span class="compare-check">✓</span> 話者分離・ローカル</td>
+                            <td class="compare-td compare-td-other">△ クラウド依存</td>
+                        </tr>
+                        <tr class="compare-tr">
+                            <td class="compare-td compare-td-label">本体料金</td>
+                            <td class="compare-td compare-td-insight"><span class="compare-check">1年間無料</span>（評価ライセンス）<br>ローカルLLMはAPI料金も不要</td>
+                            <td class="compare-td compare-td-other">月額 約$30/user〜</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <p class="compare-note">※代表的なオフィス連携型AIサービスとの比較です。各社の個別仕様については公式情報をご参照ください。</p>
+        </div>
+    </section>
+
+    <section id="sec-voices" class="section-wrapper usecase-section">
+        <div class="section-top">
+            <div class="section-title">
+                <h2>USE CASES</h2>
+                <h1>活用シーン</h1>
+            </div>
+            <div class="section-desc">
+                <p>機密情報を扱う業務から日常業務まで、DX Insightはさまざまな現場で活用できます。</p>
+            </div>
+        </div>
+        <div class="section-inner usecase-grid">
+            <div class="usecase-card">
+                <p class="usecase-card-text">特許出願前の発明情報など、クラウドに送れないR&D資料もローカルLLMで要約・翻訳。機密データを外部送信せずに開発スピードを加速できます。</p>
+                <p class="usecase-card-label">製造業 / 研究開発部門</p>
+            </div>
+            <div class="usecase-card">
+                <p class="usecase-card-text">顧客情報を含む書類の取扱いに、完全ローカルで動作するAIを活用。コンプライアンスを守りながらAIの恩恵を受けられます。</p>
+                <p class="usecase-card-label">金融機関 / 営業推進部門</p>
+            </div>
+            <div class="usecase-card">
+                <p class="usecase-card-text">契約書のレビューや翻訳で、クライアントの情報を外部に出さずに処理。PDFのレイアウトを保持したまま多言語化が可能です。</p>
+                <p class="usecase-card-label">法律事務所 / 企業法務部門</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="section-wrapper p-internal">
+        <div class="section-top">
+            <div class="section-title">
+                <h1>さらに機密性のある<br class="sp-br">業務への対応</h1>
+            </div>
+            <div class="section-desc">
+                <p>DX Insightをベースとしたカスタム開発や、アイリアSDKを使用したエッジAIアプリの受託開発を行うことも可能です。</p>
+            </div>
+        </div>
+        <div class="section-inner p-internal-main">
+            <a href="/sdk/" class="p-internal-container p-internal-sdk" target="_blank">
+                <h1>アイリアSDK</h1>
+                <p>軽量・高性能なAI推論SDK</p>
+                <div class="p-internal-btn">
+                    <span class="link-btn">アイリアSDKを使ってみる</span>
+                </div>
+            </a>
+            <a href="https://ailia.ai/ai-application/" class="p-internal-container p-internal-aiapp" target="_blank">
+                <h1>AIアプリケーション</h1>
+                <p>業界課題を解決するAIソリューション</p>
+                <div class="p-internal-btn">
+                    <span class="link-btn">AIアプリケーションを見る</span>
+                </div>
+            </a>
+        </div>
+    </section>
+
+    <section class="section-wrapper bg-lightblue">
+        <div class="section-inner bg-white">
+                <a class="dllink dl-card p-internal-container">
+                <p class="dl-card-title">評価版を無料ダウンロード</p>
+                <div class="p-internal-btn">
+                    <span class="link-btn">DX Insightを使ってみる</span>
+                </div>
+                <div class="trust-strip">
+                    <span><span class="check">✓</span> 1年間 無償評価ライセンス</span>
+                    <span><span class="check">✓</span> Windows / macOS対応</span>
+                    <span><span class="check">✓</span> GPU不要・8GB RAM〜</span>
+                </div>
+            </a>
+        </div>
+    </section>
+
+    <section id="sec-faq" class="section-wrapper faq">
+        <div class="section-inner">
+            <div class="section-top">
+                <div class="section-title">
+                    <h2>FAQ</h2>
+                    <h1>よくあるご質問</h1>
+                </div>
+                <div class="section-desc">
+                    <p>お問い合わせの多いご質問について、回答を掲載させていただきます。</p>
+                </div>
+            </div>
+            <div class="faq-main">
+                <div class="faq-text">
+                    <h1>利用可能なパソコンのスペックを教えてください。</h1>
+                    <p>windows環境ではCore i7以上のCPUと、8GB以上のメモリが必要です。<br>macOS環境ではM1以上のCPUと、8GB以上のメモリが必要です。</p>
+                    <h1>GPUは必要ですか？</h1>
+                    <p>DX InsightはCPUのみでも実行可能です。<br>対応するGPU（Intel® Core™ Ultra シリーズの内蔵GPU、Intel® Arc™ GPU など）を使用した場合、ドキュメントの登録や議事録作成などで高速処理が可能です。</p>
+                    <h1>共有フォルダは使用できますか？</h1>
+                    <p>DX Insightはマウントされたファイルを扱うことができるため、ネットワーク経由の共有フォルダも使用可能です。</p>
+                    <h1>対応しているファイルフォーマットを教えてください。</h1>
+                    <p>下記のドキュメントフォーマットに対応しています。<br>'c', 'cpp', 'csv', 'json', 'java', 'md', 'py', 'rb', 'tex', 'txt', 'css', 'php', 'pdf', 'docx', 'xlsx'<br>
+                    下記の画像フォーマットに対応しています。<br>
+                    'png', 'jpg', 'jpeg'<br>
+                    下記の音声フォーマットに対応しています。<br>
+                    'wav'</p>
+                    <h1>ChatGPT のAPI KEY がなくても使用できますか？</h1>
+                    <p>DX Insightは、ローカルLLM、OpenAI（ChatGPT）、Anthropic（Claude）、Google（Gemini）、Azure、OpenAI互換サーバに対応しています。<br>
+                    ローカルLLMを使用する場合、ChatGPTのAPI KEY がなくても使用可能です。<br>
+                    また、議事録と画像検索、OCRについては常にローカルで処理されるため、ChatGPTのAPI KEY がなくても使用可能です。</p>
+                    <h1>価格を教えてください。</h1>
+                    <p>現在は評価版として1年間無償でご利用いただけるライセンスでご利用いただけます。</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section-wrapper support">
+        <div class="section-top">
+            <div class="section-title">
+                <h2>SUPPORT</h2>
+                <h1>サポート</h1>
+            </div>
+            <div class="section-desc">
+                <p>ドキュメントやサンプルプログラム等もご用意しております。</p>
+            </div>
+        </div>
+        <div class="support-main">
+            <div class="support-container">
+                <img src="img/support_pic01.png" alt="" width="240px">
+                <a href="https://ailia-ai.github.io/ailia-dx-insight/ja/" target="_blank" class="link-btn">ドキュメント</a>
+                <p>導入方法や使い方を紹介します。</p>
+            </div>
+            <div class="support-container">
+                <img src="img/support_pic02.png" alt="" width="240px">
+                <a href="https://join.slack.com/t/axinc-ailia/shared_invite/zt-f5hboxhj-kZ~APYIHTHeSopL5NWqGtA" target="_blank" class="link-btn">サポートSlack</a>
+                <p>チャットベースで質問が可能です。</p>
+            </div>
+            <div class="support-container">
+                <img src="img/support_pic03.png" alt="" width="240px">
+                <a href="https://share.hsforms.com/1YnSCAiFtTwejuSHHcrGCMQbq8vm" target="_blank" class="link-btn">導入のご相談</a>
+                <p>サービスについての不明点や導入に向けた<br>ご相談などお気軽にお問い合わせください。</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="section-wrapper bg-lightblue">
+        <div class="section-inner bg-white">
+                <a class="dllink dl-card p-internal-container">
+                <p class="dl-card-title">評価版を無料ダウンロード</p>
+                <div class="p-internal-btn">
+                    <span class="link-btn">DX Insightを使ってみる</span>
+                </div>
+                <div class="trust-strip">
+                    <span><span class="check">✓</span> 1年間 無償評価ライセンス</span>
+                    <span><span class="check">✓</span> Windows / macOS対応</span>
+                    <span><span class="check">✓</span> GPU不要・8GB RAM〜</span>
+                </div>
+            </a>
+        </div>
+    </section>
+    
+    <!-- FOOTER -->
+    <footer>
+
+        <div class="cw">
+            <div class="wrap">
+                <div class="left">
+                    <div class="col">
+                        <a href="/">アイリアAIシリーズ</a>
+                        <a href="/dx/">DX Insight</a>
+                        <a href="/sdk/">アイリア SDK</a>
+                        <a href="https://www.ailia.ai/voice">アイリア AI VOICE</a>
+                        <a href="https://www.ailia.ai/speech">アイリア AI SPEECH</a>
+                        <a href="/embedded/">アイリア Embedded AI</a>
+                    </div>
+                    <div class="col">
+                        <a href="/ai-computing/">AIコンピューティング</a>
+                        <a href="/ai-computing/ai-deeplearning-acceleration/">AI・深層学習向け高速化</a>
+                        <a href="/ai-computing/embedded-acceleration/">組込み高速化</a>
+                        <a href="/ai-computing/image-processing-acceleration/">画像処理高速化</a>
+                        <a href="/ai-computing/gpu-acceleration/">GPU向け高速化</a>
+                    </div>
+                    <div class="col">
+                        <a href="https://blog.ailia.ai/pickup/ailia-ai-agent-01/">AIアプリケーション</a>
+                        <a href="https://blog.ailia.ai/pickup/ailia-ai-agent-01/">AIエージェント</a>
+                    </div>
+                    <div class="col">
+                        <a href="/company/">会社情報</a>
+                        <a href="https://www.axell.co.jp/browser/">利用規約</a>
+                        <a href="https://www.axell.co.jp/privacy/">プライバシーポリシー</a>
+                    </div>
+                </div>
+                <div class="right">
+                    <p class="company">アイリア株式会社</p>
+                    <p class="address">〒150-0032　東京都渋谷区鶯谷町19-22　塗装会館5F</p>
+                    <p class="btnWrap">
+                        <a class="btn btnContact" href="https://ailia.ai/contact/" target="_blank">
+                            <span class="icon"><img src="img/common/icon_contact.svg" alt=""></span>
+                            <span class="label">お問い合わせ</span>
+                        </a>
+                    </p>
+                </div>
+            </div>
+
+            <div class="bannerArea">
+                <a href="https://blog.ailia.ai/" target="_blank">
+                    <img src="img/common/footer_banner_01.webp" alt="AIでしごとするなら「AI専門メディア」">
+                </a>
+                <a href="https://ailia.ai/sdk/" target="_blank">
+                    <img src="img/common/footer_banner_02.webp" alt="ソフトウェア開発きっとアイリアSDK">
+                </a>
+
+            </div>
+
+        </div>
+        <p class="copyright">Copyright &copy; アイリア株式会社 / 株式会社アクセル</p>
+    </footer>
 
 
-                // スクロールダウンの色変更
-
-                const scrollDownElement = document.querySelector('.scroll_down');
-                // 監視対象となる全てのセクションを取得
-                const sections = document.querySelectorAll('main > section');
-
-                if (scrollDownElement && sections.length > 0) {
-                    const observerOptions = {
-                        root: null, // ビューポートを基準にする
-                        // .scroll_down は bottom: 40vh; なので、画面の上から60%の位置にあります。
-                        // このマージン設定で、画面の上から60%の位置を「監視ライン」にします。
-                        rootMargin: '-60% 0px -40% 0px',
-                        threshold: 0 // 監視ラインを少しでも横切ったら発火
-                    };
-
-                    const observerCallback = (entries) => {
-                        entries.forEach(entry => {
-                            // entry.isIntersecting が true の場合、そのセクションが監視ラインを通過したことを意味します
-                            if (entry.isIntersecting) {
-                                // 監視ラインを通過したセクションが #section4 なら色を変える
-                                if (entry.target.id === 'section5') {
-                                    scrollDownElement.classList.add('invert-color');
-                                } else {
-                                    // それ以外のセクションなら色を戻す
-                                    scrollDownElement.classList.remove('invert-color');
-                                }
-                            }
-                        });
-                    };
-
-                    // オブザーバーを作成
-                    const observer = new IntersectionObserver(observerCallback, observerOptions);
-
-                    // 全てのセクションを監視対象に追加
-                    sections.forEach(section => {
-                        observer.observe(section);
-                    });
-                }
-            });
-        </script>
-        <script src="https://code.jquery.com/jquery.min.js"></script>
-        <script>
-            $(function() {
-                $(".unprepared").click(function() {
-                    $(".unprepared").toggleClass("unprepared_active");
-                });
-            });
-        </script>
-    </main>
-
+    <!-- MODAL -->
+	<div id="sitemap">
+		<div class="sitemapinner">
+			<div class="btn_close"><a class="btn modalclose">CLOSE</a></div>
+			<div class="sitemapbody">
+				<ul class="sitemaplist">
+					<li class="sitemapbtn sitemap01">
+						<div class="sitemapbox"><span class="btntext">INTRODUCTION</span><a class="btn modalclose" href="#introduction">アイリア DXとは</a></div>
+					</li>
+					<li class="sitemapbtn sitemap02">
+						<div class="sitemapbox"><span class="btntext">CASE STUDY</span><a class="btn modalclose" href="#casestudy">ご活用例</a></div>
+					</li>
+					<li class="sitemapbtn sitemap03">
+						<div class="sitemapbox"><span class="btntext">FOLLOW UP</span><a class="btn modalclose" href="#followup">フォローアップ</a></div>
+					</li>
+					<li class="sitemapbtn sitemap04">
+						<div class="sitemapbox"><span class="btntext">FEATURE</span><a class="btn modalclose" href="#feature">特徴</a></div>
+					</li>
+					<li class="sitemapbtn sitemap06">
+						<div class="sitemapbox"><span class="btntext">FAQ</span><a class="btn modalclose" href="#faq">よくあるご質問</a></div>
+					</li>
+					<li class="sitemapbtn sitemap07">
+						<div class="sitemapbox"><span class="btntext">SUPPORT</span><a class="btn modalclose" href="#support">サポート</a></div>
+					</li>
+					<li class="sitemapbtn sitemap08">
+						<div class="sitemapbox"><span class="btntext">DEVELOP &amp; IMPLEMENT</span><a class="btn modalclose" href="#development">開発・実装支援</a></div>
+					</li>
+				</ul>
+			</div>
+			<div class="sitemapfoot">
+				<div class="sitemapbtn cpbtn">
+					<div class="btnset">
+						<div class="btnbox btn01"><span class="btntext">無料アプリダウンロード</span><a class="btn dllink modalclose">DX Insightを使ってみる</a></div>
+						<div class="btnbox btn02"><span class="btntext">資料ダウンロード</span><a class="btn hs-cta-trigger-button hs-cta-trigger-button-186855482027" href="#" target="_blank">資料ダウンロード</a></div>
+					</div>
+				</div>
+				<div class="sitemapfootnav">
+					<div class="footnavset">
+						<ul class="navlist list01">
+							<li class="nav0101"><a href="https://axinc.jp/" target="_blank"><img src="img/sitemap_ax.png" width="94" height="45" alt="ax"/></a></li>
+							<li class="nav0102"><a href="https://www.axell.co.jp/" target="_blank"><img src="img/sitemap_axell.png" width="124" height="45" alt="Axell"/></a></li>
+						</ul>
+						<ul class="navlist list02">
+							<li class="nav0201"><a href="https://www.axell.co.jp/browser/">Terms of service</a></li>
+							<li class="nav0201"><a href="https://www.axell.co.jp/privacy/">Privacy policy</a></li>
+						</ul>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+	<div id="download">
+		<div class="downloadbox">
+			<div class="downloadinner">
+				<div class="btn_close"><a class="btn modalclose2">CLOSE</a></div>
+				<div class="downloadbody">
+					<h2>DX Insight 評価版を無料ダウンロード</h2>
+					<div class="dlbtn01" style="display:none;">
+						<div class="btnset">
+							<div class="btnbox btn01"><span class="btntext">Windows版</span><a class="btn" href="https://axip-console.appspot.com/trial/terms/AILIA-DX-INSIGHT">ダウンロード</a></div>
+							<div class="btnbox btn02"><span class="btntext">Mac版</span><a class="btn" href="https://axip-console.appspot.com/trial/terms/AILIA-DX-INSIGHT">ダウンロード</a></div>
+						</div>
+					</div>
+					<div class="dlbtn02" style="display:none;">
+						<div class="btnset">
+							<div class="btnbox btn01"><span class="btntext">Android版</span><a class="btn" href="#"><img src="img/btn_appstore.png" width="328" height="121" alt="App Store"/></a></div>
+							<div class="btnbox btn02"><span class="btntext">iOS版</span><a class="btn" href="#"><img src="img/btn_googleplay.png" width="406" height="121" alt="Google Play"/></a></div>
+						</div>
+					</div>
+				</div>
+				<div class="downloadfoot">
+					<div class="label">評価版ライセンス申し込み</div>
+					<a class="link-btn" href="https://axip-console.appspot.com/trial/terms/AILIA-DX-INSIGHT">アプリをダウンロード</a>
+				</div>
+			</div>
+		</div>
+	</div>
+	<!-- /MODAL -->
+    
 </body>
 </html>
