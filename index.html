@@ -119,14 +119,14 @@
 
         <div class="hero-wrapper-inner">
 
-            <!-- <div id="tsparticles"></div> -->
+            <div id="tsparticles"></div>
 
             <div class="mv-container">
                 <!-- 固定テキスト（スライドしない部分） -->
                 <div class="text-area">
                     <div class="text-content-static">
                         <p>機密文書も、一般業務も、ひとつのAIアプリで</p>
-                        <h1>ローカルで<span class="highlight">守る</span>　クラウドで<span class="highlight">広げる</span></h1>
+                        <h1><span class="highlight">ローカルLLM</span>で、<span class="highlight">すべての業務</span>にAIを</h1>
                     </div>
                 </div>
 
@@ -135,10 +135,10 @@
                     <div class="slider-contents-wrapper">
                         <div class="swiper myImageSwiper swiper-container-box">
                             <div class="swiper-wrapper">
-                                <div class="swiper-slide"><img src="img/mv_01.png" alt="Slide 1"></div>
-                                <div class="swiper-slide"><img src="img/mv_03.png" alt="Slide 3"></div>
-                                <div class="swiper-slide"><img src="img/mv_04.png" alt="Slide 4"></div>
-                                <div class="swiper-slide"><img src="img/mv_02.png" alt="Slide 2"></div>
+                                <div class="swiper-slide"><img src="img/mac1.png" alt="Slide 1"></div>
+                                <div class="swiper-slide"><img src="img/mac1.png" alt="Slide 3"></div>
+                                <div class="swiper-slide"><img src="img/mac1.png" alt="Slide 4"></div>
+                                <div class="swiper-slide"><img src="img/mac1.png" alt="Slide 2"></div>
                             </div>
                         </div>
                     </div>
@@ -180,6 +180,56 @@
     <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/tsparticles@2.11.1/tsparticles.bundle.min.js"></script>
     <script src="js/main.js"></script>
+    <script>
+    // tsParticles 初期化 — プレビューツールで調整した設定値
+    (async () => {
+        await tsParticles.load("tsparticles", {
+            fullScreen: { enable: false },
+            background: { color: { value: "transparent" } },
+            fpsLimit: 60,
+            particles: {
+                number: { value: 120 },
+                color: {
+                    value: ["#e5f4ff", "#48acf9"]
+                },
+                shape: { type: "circle" },
+                opacity: {
+                    value: 0.5,
+                    animation: { enable: true, speed: 0.6, minimumValue: 0.1, sync: false }
+                },
+                size: {
+                    value: { min: 1, max: 4 },
+                    animation: { enable: false }
+                },
+                move: {
+                    enable: true,
+                    speed: 0.6,
+                    direction: "none",
+                    random: true,
+                    straight: false,
+                    outModes: { default: "out" }
+                },
+                links: {
+                    enable: true,
+                    distance: 100,
+                    color: "#00bbe0",
+                    opacity: 0.30,
+                    width: 0.6
+                }
+            },
+            interactivity: {
+                events: {
+                    onHover: { enable: true, mode: "repulse" },
+                    onClick: { enable: false }
+                },
+                modes: {
+                    repulse: { distance: 80, duration: 0.4 }
+                }
+            },
+            detectRetina: true
+        });
+    })();
+    </script>
 
 
 
@@ -283,95 +333,53 @@
                 <p>「DX Insight」は、社外秘データはローカルLLMですべて端末内で処理、<br>一般業務はChatGPT・Claude・Geminiから最適なモデルを選択——<br>機密度に応じてAIを使い分けられる統合AIアプリです。</p>
                 <p style="margin-top: 1em;">金融・医療・法務・研究開発の機密業務から、日々のドキュメント作成まで。<br>機密会議の議事録、社外秘文書の翻訳、画像検索もひとつの画面で完結します。</p>
             </div>
-            <div class="function-tag">
-                <ul>
-                    <li><svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="#000000"><path d="M240-400h320v-80H240v80Zm0-120h480v-80H240v80Zm0-120h480v-80H240v80ZM80-80v-720q0-33 23.5-56.5T160-880h640q33 0 56.5 23.5T880-800v480q0 33-23.5 56.5T800-240H240L80-80Zm126-240h594v-480H160v525l46-45Zm-46 0v-480 480Z"/></svg>チャット</li>
-                    <li><svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="#000000"><path d="M200-800v241-1 400-640 200-200Zm0 720q-33 0-56.5-23.5T120-160v-640q0-33 23.5-56.5T200-880h320l240 240v100q-19-8-39-12.5t-41-6.5v-41H480v-200H200v640h241q16 24 36 44.5T521-80H200Zm531-149q29-29 29-71t-29-71q-29-29-71-29t-71 29q-29 29-29 71t29 71q29 29 71 29t71-29ZM864-40 756-148q-21 14-45.5 21t-50.5 7q-75 0-127.5-52.5T480-300q0-75 52.5-127.5T660-480q75 0 127.5 52.5T840-300q0 26-7 50.5T812-204L920-96l-56 56Z"/></svg>RAG</li>
-                    <li><svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="#000000"><path d="m476-80 182-480h84L924-80h-84l-43-122H603L560-80h-84ZM160-200l-56-56 202-202q-35-35-63.5-80T190-640h84q20 39 40 68t48 58q33-33 68.5-92.5T484-720H40v-80h280v-80h80v80h280v80H564q-21 72-63 148t-83 116l96 98-30 82-122-125-202 201Zm468-72h144l-72-204-72 204Z"/></svg>翻訳</li>
-                </ul>
-                <ul>
-                    <li><svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="#000000"><path d="m798-322-62-62q44-41 69-97t25-119q0-63-25-118t-69-96l62-64q56 53 89 125t33 153q0 81-33 153t-89 125ZM670-450l-64-64q18-17 29-38.5t11-47.5q0-26-11-47.5T606-686l64-64q32 29 50 67.5t18 82.5q0 44-18 82.5T670-450Zm-310 10q-66 0-113-47t-47-113q0-66 47-113t113-47q66 0 113 47t47 113q0 66-47 113t-113 47ZM40-120v-112q0-33 17-62t47-44q51-26 115-44t141-18q77 0 141 18t115 44q30 15 47 44t17 62v112H40Zm80-80h480v-32q0-11-5.5-20T580-266q-36-18-92.5-36T360-320q-71 0-127.5 18T140-266q-9 5-14.5 14t-5.5 20v32Zm296.5-343.5Q440-567 440-600t-23.5-56.5Q393-680 360-680t-56.5 23.5Q280-633 280-600t23.5 56.5Q327-520 360-520t56.5-23.5ZM360-600Zm0 400Z"/></svg>議事録作成</li>
-                    <li><svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="#000000"><path d="M200-120q-33 0-56.5-23.5T120-200v-560q0-33 23.5-56.5T200-840h560q33 0 56.5 23.5T840-760v560q0 33-23.5 56.5T760-120H200Zm0-80h560v-560H200v560Zm40-80h480L570-480 450-320l-90-120-120 160Zm-40 80v-560 560Zm182.5-377.5Q400-595 400-620t-17.5-42.5Q365-680 340-680t-42.5 17.5Q280-645 280-620t17.5 42.5Q315-560 340-560t42.5-17.5Z"/></svg>画像生成</li>
-                    <li><svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="#000000"><path d="M560-131v-82q90-26 145-100t55-168q0-94-55-168T560-749v-82q124 28 202 125.5T840-481q0 127-78 224.5T560-131ZM120-360v-240h160l200-200v640L280-360H120Zm440 40v-322q47 22 73.5 66t26.5 96q0 51-26.5 94.5T560-320ZM400-606l-86 86H200v80h114l86 86v-252ZM300-480Z"/></svg>音声合成</li>
-                </ul>
-            </div>
         </div>
         <div class="function-card-grid">
             <div class="function-card">
-                <h1 class="function-card-title">AIチャット</h1>
-                <div class="function-card-llm">
-                    <p>ローカルLLM: Gemma3、Gemma3N<br>クラウドLLM: ChatGPT、Claude、Gemini、Azure OpenAI</p>
-                </div>
-                <p class="function-card-desc">メールのドラフト、契約書の確認、技術仕様書の検索——ファイルや画像を読み込んでの対話や、フォルダ単位のRAGで日常業務がスムーズに。機密度に応じてローカルLLMとクラウドLLMを使い分けられます。</p>
-                <div class="function-card-points">
-                    <span><span class="card-point-icon">■</span>チャット</span>
-                    <span><span class="card-point-icon">■</span>RAG</span>
+                <div class="function-card-illust"><img src="img/Function_chat.png" alt="チャット"></div>
+                <div class="function-card-body">
+                    <h3 class="function-card-title">チャット</h3>
+                    <p class="function-card-desc">メールのドラフトや契約書の確認、ファイル・画像を読み込んでの対話まで。機密度に応じてローカルLLMとクラウドLLMを使い分けられます。</p>
                 </div>
             </div>
             <div class="function-card">
-                <h1 class="function-card-title">AIサーチ</h1>
-                <div class="function-card-llm">
-                    <p>ローカルLLM: Gemma3、Gemma3N<br>クラウドLLM: ChatGPT、Claude、Gemini、Azure OpenAI</p>
-                </div>
-                <p class="function-card-desc">画像や音声は、ファイル名やタグがなければ検索できない——そんな課題を解決。キーワードを入力すれば、AIが画像の内容や音声の特徴を理解して該当するファイルを見つけ出します。機密性の高い画像と音声もローカルで安全に扱えます。</p>
-                <div class="function-card-points">
-                    <span><span class="card-point-icon">■</span>画像検索</span>
-                    <span><span class="card-point-icon">■</span>音声検索</span>
+                <div class="function-card-illust"><img src="img/Function_rag.png" alt="RAG"></div>
+                <div class="function-card-body">
+                    <h3 class="function-card-title">RAG</h3>
+                    <p class="function-card-desc">フォルダ単位で社内文書を取り込み、根拠を示しながら回答。機密文書も端末内のローカルLLMで安全に参照できます。</p>
                 </div>
             </div>
             <div class="function-card">
-                <h1 class="function-card-title">AIドキュメント</h1>
-                <div class="function-card-llm">
-                    <p>ローカルLLM: Gemma3、Gemma3N<br>クラウドLLM: ChatGPT、Claude、Gemini、Azure OpenAI</p>
-                </div>
-                <p class="function-card-desc">長文要約、翻訳、文章校正、OCRによるテキスト抽出をひとつのツールで完結。翻訳はPDF2PDFに対応し、レイアウトを保持したまま多言語化できます。ローカルLLM対応で、社外秘の文書も外部送信なしに処理可能です。</p>
-                <div class="function-card-points">
-                    <span><span class="card-point-icon">■</span>テキスト要約</span>
-                    <span><span class="card-point-icon">■</span>テキスト翻訳</span>
-                    <span><span class="card-point-icon">■</span>書類 OCR</span>
+                <div class="function-card-illust"><img src="img/Function_search.png" alt="情報検索"></div>
+                <div class="function-card-body">
+                    <h3 class="function-card-title">情報検索</h3>
+                    <p class="function-card-desc">キーワードからAIが画像の内容や音声の特徴を理解し、該当ファイルを検索。機密性の高い画像・音声もローカルで安全に扱えます。</p>
                 </div>
             </div>
             <div class="function-card">
-                <h1 class="function-card-title">AIオフィス</h1>
-                <div class="function-card-llm">
-                    <p>ローカルで動作: Whisper Large V3 Turbo、SenseVoice</p>
-                </div>
-                <p class="function-card-desc">会議中の発言を話者ごとに分離して自動で書き起こし、終了と同時に議事録が完成。既存の録音ファイルからの議事録作成にも対応し、英語翻訳も可能です。音声認識はローカルで動作するため、機密性の高い会議でも安心です。</p>
-                <div class="function-card-points">
-                    <span><span class="card-point-icon">■</span>議事録作成</span>
-                    <span><span class="card-point-icon">■</span>話者分離</span>
+                <div class="function-card-illust"><img src="img/Function_translate.png" alt="翻訳"></div>
+                <div class="function-card-body">
+                    <h3 class="function-card-title">翻訳</h3>
+                    <p class="function-card-desc">PDF2PDFでレイアウトを保ったまま多言語化。長文翻訳や校正も、社外秘文書を外部に送信せずローカルLLMで処理できます。</p>
                 </div>
             </div>
             <div class="function-card">
-                <h1 class="function-card-title">AIクリエイティブ</h1>
-                <div class="function-card-llm">
-                    <p>クラウドで動作: OpenAI dall-e-3、OpenAI gpt-image-1、Google Gemini 2.5 Flash</p>
+                <div class="function-card-illust"><img src="img/Function_minutes.png" alt="議事録作成"></div>
+                <div class="function-card-body">
+                    <h3 class="function-card-title">議事録作成</h3>
+                    <p class="function-card-desc">会議の発言を話者ごとに分離して自動で書き起こし、終了と同時に議事録が完成。録音ファイルからの作成や英語翻訳にも対応します。</p>
                 </div>
-                <p class="function-card-desc">テキスト入力から画像を生成し、編集で思い通りに仕上げます。dall-e-3、gpt-image-1、Gemini 2.5 Flashから用途に合わせてモデルを選べます。日本語対応のリアルタイム音声合成も搭載し、ナレーション制作まで一気通貫です。</p>
-                <div class="function-card-points">
-                    <span><span class="card-point-icon">■</span>画像生成</span>
-                    <span><span class="card-point-icon">■</span>音声合成</span>
+            </div>
+            <div class="function-card">
+                <div class="function-card-illust"><img src="img/Function_generate.png" alt="画像生成・音声合成"></div>
+                <div class="function-card-body">
+                    <h3 class="function-card-title">画像生成・音声合成</h3>
+                    <p class="function-card-desc">テキストから画像を生成・編集。dall-e-3／gpt-image-1／Gemini 2.5 Flashを用途で選択でき、日本語対応のリアルタイム音声合成も搭載します。</p>
                 </div>
             </div>
         </div>
     </section>
 
-
-    <section class="section-wrapper bg-lightblue">
-        <div class="section-inner bg-white">
-                <a class="dllink dl-card p-internal-container">
-                <p class="dl-card-title">評価版を無料ダウンロード</p>
-                <div class="p-internal-btn">
-                    <span class="link-btn">DX Insightを使ってみる</span>
-                </div>
-                <div class="trust-strip">
-                    <span><span class="check">✓</span> 1年間 無償評価ライセンス</span>
-                    <span><span class="check">✓</span> Windows / macOS対応</span>
-                    <span><span class="check">✓</span> GPU不要・8GB RAM〜</span>
-                </div>
-            </a>
-        </div>
-    </section>
 
     <section id="sec-features" class="section-wrapper features">
         <div class="section-top">
@@ -539,49 +547,6 @@
                 <p class="usecase-card-text">契約書のレビューや翻訳で、クライアントの情報を外部に出さずに処理。PDFのレイアウトを保持したまま多言語化が可能です。</p>
                 <p class="usecase-card-label">法律事務所 / 企業法務部門</p>
             </div>
-        </div>
-    </section>
-
-    <section class="section-wrapper p-internal">
-        <div class="section-top">
-            <div class="section-title">
-                <h1>さらに機密性のある<br class="sp-br">業務への対応</h1>
-            </div>
-            <div class="section-desc">
-                <p>DX Insightをベースとしたカスタム開発や、アイリアSDKを使用したエッジAIアプリの受託開発を行うことも可能です。</p>
-            </div>
-        </div>
-        <div class="section-inner p-internal-main">
-            <a href="/sdk/" class="p-internal-container p-internal-sdk" target="_blank">
-                <h1>アイリアSDK</h1>
-                <p>軽量・高性能なAI推論SDK</p>
-                <div class="p-internal-btn">
-                    <span class="link-btn">アイリアSDKを使ってみる</span>
-                </div>
-            </a>
-            <a href="https://ailia.ai/ai-application/" class="p-internal-container p-internal-aiapp" target="_blank">
-                <h1>AIアプリケーション</h1>
-                <p>業界課題を解決するAIソリューション</p>
-                <div class="p-internal-btn">
-                    <span class="link-btn">AIアプリケーションを見る</span>
-                </div>
-            </a>
-        </div>
-    </section>
-
-    <section class="section-wrapper bg-lightblue">
-        <div class="section-inner bg-white">
-                <a class="dllink dl-card p-internal-container">
-                <p class="dl-card-title">評価版を無料ダウンロード</p>
-                <div class="p-internal-btn">
-                    <span class="link-btn">DX Insightを使ってみる</span>
-                </div>
-                <div class="trust-strip">
-                    <span><span class="check">✓</span> 1年間 無償評価ライセンス</span>
-                    <span><span class="check">✓</span> Windows / macOS対応</span>
-                    <span><span class="check">✓</span> GPU不要・8GB RAM〜</span>
-                </div>
-            </a>
         </div>
     </section>
 

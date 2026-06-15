@@ -18,13 +18,25 @@ body, html {
     position: relative;
     width: 100%;
     aspect-ratio: auto;
-    min-height: 520px;
-    background-color: #ffff;
-    overflow: hidden; 
+    min-height: 100dvh; /* ファーストビューに全体を収める */
+    background: linear-gradient(166deg, #ffffff 0%, #ffffff 40%, #c8f0f8 53%, #00bbe0 66%, #0095cc 72%, #0a3a63 100%);
+    overflow: hidden;
     display: flex;
     justify-content: center;
     align-items: center;
-    padding: 160px 0 60px;
+    padding: 130px 0 40px; /* ヘッダー60px + サブナビ70px = 130px 分を上に確保 */
+    box-sizing: border-box;
+}
+
+.hero-wrapper {
+  background: linear-gradient(170deg, #ffffff 0%, #ffffff 30%, #c8f0f8 50%, #78bdf2 70%, #49acd0 90%, #097adc 100%);
+}
+
+/* --- MV背景グラデーション（斜めウェッジから変更） --- */
+/* ::before / ::after は不要になったため削除 */
+/* 青ウェッジに重なる下部キャプションは白文字に */
+.hero-wrapper .myTextSwiper h2 {
+    color: #fff;
 }
 
 .hero-wrapper-inner {
@@ -38,14 +50,14 @@ body, html {
 }
 
 /* --- 2. 背景パーティクル --- */
-/* #tsparticles {
+#tsparticles {
     position: absolute;
     top: 0;
     left: 0;
     width: 100%;
     height: 100%;
-    z-index: 1;
-} */
+    z-index: 2; /* ::before/::after(z1)の前面・コンテンツ(z10)の背面 */
+}
 
 /* --- 3. コンテンツレイアウト（縦並び：画像上・テキスト下） --- */
 .mv-container {
@@ -56,7 +68,7 @@ body, html {
     flex-direction: column-reverse;
     align-items: center;
     justify-content: center;
-    gap: 12px;
+    gap: 20px;
     box-sizing: border-box;
     margin: 0;
 }
@@ -67,10 +79,13 @@ body, html {
 .myTextSwiper {
     position: static;
     transform: none;
-    width: 100%;
+    width: 90%;
+    max-width: 720px;
+    margin-left: auto;
+    margin-right: auto;
     z-index: 15;
     pointer-events: auto;
-    margin-top: 40px;
+    margin-top: 8px;
     order: 3;
     overflow: visible;
 }
@@ -79,11 +94,24 @@ body, html {
 .text-content {
     width: 100%;
     display: flex;
-    flex-direction: column;
-    justify-content: center;
+    flex-direction: row;
+    justify-content: space-between;
     align-items: center;
+    gap: 0;
     text-align: center;
     pointer-events: auto;
+}
+
+.text-content h2 {
+    flex: 1;
+    text-align: left;
+    margin-bottom: 0;
+    white-space: normal;
+}
+
+.text-content .btn-modern {
+    flex-shrink: 0;
+    margin-bottom: 0;
 }
 
 /* 固定テキスト（h1, p）はorder:2（下）・全幅 */
@@ -100,12 +128,12 @@ body, html {
     flex-direction: column;
     align-items: center;
     overflow: visible;
-    padding-bottom: 10px;
+    padding-bottom: 4px;
 }
 
 .slider-area { 
-    width: 90%;
-    max-width: 1080px;
+    width: 80%;
+    max-width: 720px;
     flex: none;
     order: 1;
     position: relative;
@@ -129,10 +157,10 @@ body, html {
 
 .swiper-container-box {
     width: 100%;
-    aspect-ratio: 9.9 / 5.76;
+    aspect-ratio: 1671 / 904;
     background: #fff;
     border-radius: 10px;
-    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.37);
+    box-shadow: 0 20px 50px rgba(0, 187, 224, 0.37);
     overflow: hidden;
     position: relative;
     z-index: 2;
@@ -152,7 +180,7 @@ body, html {
     top: 50%;
     transform: translateY(-50%);
     z-index: 20;
-    color: #00bbe0 !important; /* 矢印自体の色を今の円の色に変更 */
+    color: #0086e0 !important; /* 矢印自体の色を今の円の色に変更 */
     background: transparent;   /* 背景の円を透明にして消す */
     width: auto !important;    /* 固定サイズを解除 */
     height: auto !important;   /* 固定サイズを解除 */
@@ -179,7 +207,7 @@ body, html {
     width: 28px;
     height: 28px;
     background-color: transparent;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Cpolyline points='18,4 8,14 18,24' fill='none' stroke='%2300bbe0' stroke-width='1' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Cpolyline points='18,4 8,14 18,24' fill='none' stroke='%2300bbe0' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
     background-repeat: no-repeat;
     background-size: contain;
 }
@@ -189,17 +217,17 @@ body, html {
     width: 28px;
     height: 28px;
     background-color: transparent;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Cpolyline points='10,4 20,14 10,24' fill='none' stroke='%2300bbe0' stroke-width='1' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Cpolyline points='10,4 20,14 10,24' fill='none' stroke='%2300bbe0' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
     background-repeat: no-repeat;
     background-size: contain;
 }
 
 /* ホバー時のSVG矢印色変更 */
 .swiper-button-prev:hover:after {
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Cpolyline points='18,4 8,14 18,24' fill='none' stroke='%230099b8' stroke-width='1' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Cpolyline points='18,4 8,14 18,24' fill='none' stroke='%230099b8' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
 }
 .swiper-button-next:hover:after {
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Cpolyline points='10,4 20,14 10,24' fill='none' stroke='%230099b8' stroke-width='1' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Cpolyline points='10,4 20,14 10,24' fill='none' stroke='%230099b8' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
 }
 
 /* エリアの左右端に固定 */
@@ -222,7 +250,7 @@ body, html {
 }
 
 .swiper-pagination-bullet { 
-    background: #00bbe0; 
+    background: #ffffff; 
     opacity: 1; 
     width: 10px; 
     height: 10px; 
@@ -232,7 +260,7 @@ body, html {
 
 .swiper-pagination-bullet-active { 
     background: transparent !important;
-    border: 1px solid #00bbe0;
+    border: 1px solid #ffff;
     opacity: 1; 
     width: 25px; 
     border-radius: 5px; 
@@ -241,11 +269,11 @@ body, html {
 
 /* --- 5. テキストスタイル --- */
 .hero-wrapper h1 { 
-    font-size: 3.7125rem; /* 固定値: 1080px時の計算値 (旧: clamp(2.8rem, 5.5vw, 4.8rem)) */
-    font-weight: 500;
+    font-size: 3.4rem; /* 固定値: 1080px時の計算値 (旧: clamp(2.8rem, 5.5vw, 4.8rem)) */
+    font-weight: 800;
     color: #444; 
-    margin-bottom: 2rem; 
-    line-height: 1.8; 
+    margin-bottom: 0.6rem; 
+    line-height: 1.5; 
     letter-spacing: 0.05em; 
     margin-top: 0;
     text-align: center;
@@ -257,19 +285,19 @@ body, html {
 }
 
 .hero-wrapper p { 
-    font-size: 1.4rem; /* 固定値: 1080px時の計算値 (旧: clamp(1.4rem, 2vw, 2rem)) */
-    font-weight: 600;
-    color: #555; 
+    font-size: 1.8rem; /* 固定値: 1080px時の計算値 (旧: clamp(1.4rem, 2vw, 2rem)) */
+    font-weight: 500;
+    color: #444; 
     line-height: 1.8; 
-    margin-bottom: 1rem; 
+    margin-bottom: 0.4rem; 
     margin-top: 0;
     transform: none;
     text-align: center;
 }
 
 .hero-wrapper h2 {
-    font-size: 2.565rem; /* 固定値: 1080px時の計算値 (旧: clamp(2rem, 3.8vw, 3.2rem)) */
-    margin-bottom: 15px;
+    font-size: 1.8rem; /* 固定値: 1080px時の計算値 (旧: clamp(2rem, 3.8vw, 3.2rem)) */
+    margin-bottom: 6px;
     white-space: nowrap;
     color: #555;
     text-align: center;
@@ -294,7 +322,7 @@ body, html {
     overflow: hidden;
     
     box-sizing: border-box;
-    margin-bottom: 40px;
+    margin-bottom: 10px;
     text-align: center;
 
     background-color: #00bbe0;
@@ -305,6 +333,19 @@ body, html {
     opacity: 0.8;
     font-size: 1.52rem; /* 固定値: 1080px時の計算値 (旧: clamp(1.52rem, 2.16vw, 2.16rem)) */
 }
+
+.btn-modern{
+    color: #00bbe0;
+
+    background-color: #fff;
+    border: 1px solid #00bbe0;
+
+}
+.btn-modern:hover{
+    opacity: 1;
+    border: 2px solid #0074e0;
+}
+
 
 .btn-modern:hover span {
     font-size: 1.08em;
@@ -459,6 +500,10 @@ section {
     width: 100%;
     overflow: hidden;
 }
+/* 薄い青のセクション背景：白セクションと交互に並べてページに区切りとリズムを作る */
+.section-wrapper.bg-lightblue {
+    background: linear-gradient(180deg, #eef7fb 0%, #dbedf6 100%);
+}
 .section-inner {
     padding-top: 120px;
     padding-bottom: 160px;
@@ -476,7 +521,8 @@ section {
 }
 
 .section-inner.bg-white {
-   
+    background: #fff;
+    box-shadow: 0 10px 40px rgba(0, 70, 110, 0.07);
     padding-top: 180px;
     padding-bottom: 180px;
 }
@@ -638,7 +684,7 @@ section {
     object-position: center;
 }
 .function-top {
-    height: 650px;
+    height: auto;
     position: relative;
     z-index: 3;
     text-align: center;
@@ -946,7 +992,7 @@ section {
 }
 .security-container-box p {
     font-size: clamp(10px, 1vw, 15px);
-    font-weight: 600;
+    font-weight: 400;
 }
 .arrow-triangle {
     width: 0;
@@ -1161,7 +1207,7 @@ section {
 
 /* dl-card: ダウンロードセクションのカード */
 .dl-card {
-    width: 70rem;
+    width: 55rem;
     aspect-ratio: 16/9;
     display: flex;
     flex-direction: column;
@@ -1246,16 +1292,16 @@ a.p-internal-container:hover .link-btn {
     padding: 0 10%;
     display: flex;
     align-items: center;
-    
-    font-size: 2.2rem;
-    line-height: 5.4rem;
-    font-weight: bold;
+
+    font-size: 1.8rem;
+    line-height: 4.8rem;
+    font-weight: 700;
 }
 .faq-main h1::before {
     content: "Q";
     color: #7f7f7f;
     margin-right: 1.8rem;
-    font-size: 2.8rem;
+    font-size: 2.2rem;
     flex-shrink: 0;
 }
 .faq-main p {
@@ -1265,14 +1311,16 @@ a.p-internal-container:hover .link-btn {
     padding: 0.8rem 10%;
     display: flex;
     align-items: flex-start;
-    font-size: 1.8rem;
-    font-weight: 600;
+    font-size: 1.5rem;
+    font-weight: 400;
+    line-height: 1.8;
+    color: #2d2d2d;
 }
 .faq-main p::before {
     content: "A";
     color: #7f7f7f;
     margin-right: 1.8rem;
-    font-size: 2.8rem;
+    font-size: 2.2rem;
     flex-shrink: 0;
     line-height: 1;
 }
@@ -1748,33 +1796,55 @@ a.p-internal-container:hover .link-btn {
    ============================================ */
 .function-card-grid {
     display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    grid-template-rows: auto;
+    grid-template-columns: repeat(3, 1fr);
     gap: 32px;
     width: 80%;
-    max-width: 1100px;
+    max-width: 1200px;
     margin: 60px auto 80px;
+}
+/* タブレットは2列（スマホ≤767pxは responsive.css で1列） */
+@media (max-width: 980px) {
+    .function-card-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
 }
 
 .function-card {
     border: 2px solid #00BBE0;
     border-radius: 12px;
-    padding: 36px 36px 32px;
+    overflow: hidden;
     background: #fff;
-    /* subgridで4行（タイトル・LLM・説明文・ポイント）を列間で揃える */
-    display: grid;
-    grid-template-rows: subgrid;
-    grid-row: span 4;
-    row-gap: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+.function-card-illust {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+    flex-shrink: 0;
+}
+
+.function-card-illust img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.function-card-body {
+    padding: 24px 24px 28px;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
 }
 
 .function-card-title {
-    font-size: 2.8rem;
+    font-size: 2.2rem;
     font-weight: bold;
     color: #00BBE0;
-    margin: 0 0 20px 0;
-    line-height: 1.2;
-    align-self: end;
+    margin: 0 0 14px 0;
+    line-height: 1.3;
 }
 
 .function-card-llm {
@@ -1796,8 +1866,7 @@ a.p-internal-container:hover .link-btn {
     font-size: 1.3rem;
     line-height: 1.9;
     color: #333;
-    margin: 0 0 20px 0;
-    align-self: start;
+    margin: 0;
 }
 
 .function-card-points {
@@ -1813,9 +1882,66 @@ a.p-internal-container:hover .link-btn {
     color: #00BBE0;
     display: flex;
     align-items: center;
-    gap: 6px;
+    gap: 20px;
 }
 
 .card-point-icon {
     font-size: 1.4rem;
+}
+
+/* =========================================================
+   PC タイポグラフィ統一 （root=10px → 1rem=10px）
+   - 本文(流し込み): 16px / 通常
+   - カード・表など狭い枠: 14px
+   - 最小(表の注記など): 13px
+   - 見出し: 階層を整理（section=28 / 中見出し=24 / カード等=20 / 小=18）
+   モバイル(≤980px)には影響させないため min-width:981px で囲む。
+   微調整・取り消しはこのブロックだけ編集すればOK。
+   ========================================================= */
+@media (min-width: 981px) {
+    /* --- 本文（主要な説明文・段落）= 16px --- */
+    .section-desc,
+    .function-main-text-desc p,
+    .p-internal p,
+    .support-container p,
+    .faq-main p,
+    .wp-text p,
+    .wp-link-area p {
+        font-size: 1.6rem;
+        font-weight: 400;
+        line-height: 1.8;
+    }
+
+    /* --- カード・表内の本文 = 14px --- */
+    .feature-container-desc,
+    .usecase-card-text,
+    .function-card-desc,
+    .compare-th,
+    .compare-td,
+    .compare-td-insight,
+    .compare-td-other,
+    .dl-card .trust-strip {
+        font-size: 1.4rem;
+        font-weight: 400;
+        line-height: 1.7;
+    }
+
+    /* --- 最小テキスト（表の注記・ラベル等）= 13px --- */
+    .compare-note,
+    .usecase-card-label,
+    .function-card-llm p {
+        font-size: 1.3rem;
+    }
+
+    /* --- 見出しの階層整理 --- */
+    .section-title h2 { font-size: 2rem; }            /* 英字ラベル(eyebrow) */
+    .section-title h1,
+    .client-list-title h1,
+    .function-main-text-title { font-size: 2.8rem; }  /* 大見出し（34px等の外れ値を28pxに統一） */
+    .function-card-title { font-size: 2.2rem; }        /* 機能カードのタイトル */
+    .wp-text h1 { font-size: 2.4rem; }                /* 中見出し（clampのバラつきを24pxに） */
+    .feature-container-box h1,
+    .p-internal .p-internal-container h1,
+    .dl-card .dl-card-title { font-size: 2rem; }       /* カードタイトル = 20px */
+    .faq-main h1 { font-size: 1.8rem; }                /* 小見出し（FAQ質問）= 18px */
 }

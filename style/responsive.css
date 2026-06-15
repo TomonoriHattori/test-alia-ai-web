@@ -18,38 +18,56 @@ br.sp-br {
     }
     /* --- ヒーロー / MV --- */
     .hero-wrapper {
-        padding: 160px 0 60px;
+        min-height: 100dvh;
+        padding: 130px 0 40px; /* ヘッダー60px + サブナビ70px = 130px */
+        box-sizing: border-box;
     }
     .hero-wrapper-inner {
         width: 90%;
     }
     .mv-container {
-        gap: 12px;
+        gap: 20px;
     }
     .text-area {
         width: 100%;
         order: 2;
     }
     .text-area .text-content-static {
-        padding-bottom: 10px;
+        padding-bottom: 4px;
         align-items: center;
     }
     .slider-area {
-        width: 90%;
+        width: 80%;
         flex: none;
         order: 1;
     }
     .myTextSwiper {
-        margin-top: 60px;
+        margin-top: 8px;
         order: 3;
+        width: 90%;
+        max-width: 720px;
     }
     .text-content {
         pointer-events: auto;
+        flex-direction: column;
+        align-items: center;
+        gap: 0;
+        text-align: center;
+    }
+    .text-content h2 {
+        text-align: center;
+        white-space: normal;
+        margin-bottom: 6px;
+    }
+    .text-content .btn-modern {
+        margin-bottom: 10px;
+        align-self: center;
     }
     /* h1：中央揃え・折り返し許可 */
     .hero-wrapper h1 {
-        font-size: 3.7125rem; /* 固定値: 1080px時の計算値 (旧: clamp(2.8rem, 5.5vw, 4.8rem)) */
-        margin-bottom: 2rem;
+        font-size: 2.8rem;
+        margin-bottom: 0.6rem;
+        line-height: 1.5;
         text-align: center;
     }
     /* 英語では折り返しを許可して切れを防ぐ */
@@ -63,8 +81,8 @@ br.sp-br {
         display: none;
     }
     .hero-wrapper p {
-        font-size: 1.4rem; /* 固定値: 1080px時の計算値 (旧: clamp(1.4rem, 2vw, 2rem)) */
-        margin-bottom: 1rem;
+        font-size: 1.8rem;
+        margin-bottom: 0.4rem;
         transform: none;
         text-align: center;
     }
@@ -73,7 +91,8 @@ br.sp-br {
         font-size: clamp(1rem, 1.5vw, 1.5rem);
     }
     .hero-wrapper h2 {
-        font-size: 2.565rem; /* 固定値: 1080px時の計算値 (旧: clamp(2rem, 3.8vw, 3.2rem)) */
+        font-size: 1.9rem;
+        margin-bottom: 6px;
         white-space: nowrap;
         text-align: center;
     }
@@ -91,7 +110,7 @@ br.sp-br {
         padding: 0 1.5em;
         overflow: hidden;
         white-space: nowrap;
-        margin-bottom: 40px;
+        margin-bottom: 10px;
         align-self: center;
     }
     /* 英語ボタンは折り返し許可・小さめサイズ */
@@ -460,9 +479,21 @@ br.sp-br {
     }
 
     /* --- ヒーロー / MV --- */
+    .text-content {
+        flex-direction: column;
+        align-items: center;
+        gap: 0;
+        text-align: center;
+    }
+    .text-content h2 {
+        text-align: center;
+        margin-bottom: 6px;
+    }
+    .text-content .btn-modern {
+        margin-bottom: 10px;
+    }
     .hero-wrapper {
-        min-height: unset;
-        padding: 140px 0 40px;
+        box-sizing: border-box;
     }
     .hero-wrapper-inner {
         width: 100%;
@@ -480,15 +511,19 @@ br.sp-br {
         padding-bottom: 0;
     }
     .hero-wrapper h1 {
-        font-size: 5.5vw;
+        font-size: clamp(1.8rem, 5.5vw, 2.8rem);
+        margin-bottom: 0.6rem;
+        line-height: 1.5;
         text-align: center;
     }
     .hero-wrapper p {
-        font-size: 2.8vw;
+        font-size: clamp(1rem, 2.8vw, 1.2rem);
+        margin-bottom: 0.4rem;
         text-align: center;
     }
     .text-content h2 {
-        font-size: 5.5vw;
+        font-size: clamp(1.4rem, 4.5vw, 1.9rem);
+        margin-bottom: 6px;
         white-space: nowrap;
         text-align: center;
     }
@@ -500,11 +535,11 @@ br.sp-br {
         padding: 0;
         overflow: hidden;
         white-space: nowrap;
-        margin-bottom: 40px;
+        margin-bottom: 10px;
         align-self: center;
     }
     .myTextSwiper {
-        margin-top: 40px;
+        margin-top: 8px;
     }
 
     /* --- head02 サブナビ --- */
@@ -900,7 +935,16 @@ br.sp-br {
     }
 
     .function-card {
-        padding: 24px 20px 20px;
+        padding: 0; /* 画像がカード端まで広がるようpadding不要 */
+    }
+
+    .function-card-illust {
+        width: 100%;
+        aspect-ratio: 16 / 9; /* スマホでは横長比率で広く見せる */
+    }
+
+    .function-card-body {
+        padding: 20px 20px 24px;
     }
 
     .function-card-title {
