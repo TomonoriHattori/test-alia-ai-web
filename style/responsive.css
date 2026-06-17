@@ -26,26 +26,35 @@ br.sp-br {
         width: 90%;
     }
     .mv-container {
+        flex-direction: column;
+        align-items: center;
         gap: 20px;
     }
+    /* display:contents で text-area の子要素を mv-container のフローに直接参加させる */
     .text-area {
-        width: 100%;
-        order: 2;
+        display: contents;
     }
+    /* 表示順：① p+h1 → ② 画像 → ③ テキストスライダー */
     .text-area .text-content-static {
+        order: 1;
+        width: 100%;
         padding-bottom: 4px;
         align-items: center;
     }
     .slider-area {
+        order: 2;
         width: 80%;
         flex: none;
-        order: 1;
+        margin-left: auto;
+        margin-right: auto;
     }
-    .myTextSwiper {
-        margin-top: 8px;
+    .text-area .myTextSwiper {
         order: 3;
         width: 90%;
         max-width: 720px;
+        margin-top: 0;
+        margin-left: auto;
+        margin-right: auto;
     }
     .text-content {
         pointer-events: auto;
@@ -95,6 +104,7 @@ br.sp-br {
         margin-bottom: 6px;
         white-space: nowrap;
         text-align: center;
+        color: #fff;
     }
     /* 英語では折り返しを許可 */
     :lang(en) .hero-wrapper h2 {
@@ -119,9 +129,23 @@ br.sp-br {
         font-size: clamp(1rem, 1.5vw, 1.5rem);
         padding: 8px 1.6em;
     }
+    /* タブレット以下でも左右の矢印を表示する */
+    .myTextSwiper {
+        position: relative; /* 矢印の位置基準をテキストスワイパーにする（PC以外はstaticのため） */
+    }
     .swiper-button-next,
     .swiper-button-prev {
-        display: none;
+        display: block;
+        bottom: 19px; /* スライドボタン(高さ45.36px＋下マージン10px)の中央に合わせる */
+    }
+    /* ボタン幅345.6pxの左右へ配置（半幅172.8px＋わずかな余白） */
+    .swiper-button-prev {
+        right: calc(50% + 175px) !important;
+        left: auto !important;
+    }
+    .swiper-button-next {
+        left: calc(50% + 175px) !important;
+        right: auto !important;
     }
 
     /* --- head02 サブナビ --- */
@@ -540,6 +564,25 @@ br.sp-br {
     }
     .myTextSwiper {
         margin-top: 8px;
+    }
+    /* スマホ：80vwボタンの左右（画面端側の余白）に矢印を配置 */
+    .swiper-button-next,
+    .swiper-button-prev {
+        display: block;
+        bottom: 22px;
+    }
+    .swiper-button-prev:after,
+    .swiper-button-next:after {
+        width: 22px;
+        height: 22px;
+    }
+    .swiper-button-prev {
+        right: calc(50% + 40vw) !important;
+        left: auto !important;
+    }
+    .swiper-button-next {
+        left: calc(50% + 40vw) !important;
+        right: auto !important;
     }
 
     /* --- head02 サブナビ --- */

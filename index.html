@@ -117,63 +117,67 @@
 
     <div class="hero-wrapper">
 
+        <div id="tsparticles"></div>
         <div class="hero-wrapper-inner">
 
-            <div id="tsparticles"></div>
+            
 
             <div class="mv-container">
-                <!-- 固定テキスト（スライドしない部分） -->
+                <!-- 左カラム：固定テキスト＋テキストスライダー -->
                 <div class="text-area">
                     <div class="text-content-static">
                         <p>機密文書も、一般業務も、ひとつのAIアプリで</p>
-                        <h1><span class="highlight">ローカルLLM</span>で、<span class="highlight">すべての業務</span>にAIを</h1>
+                        <h1><span class="highlight">ローカルLLM</span>で、<br class="pc"><span class="highlight">すべての業務</span>にAIを</h1>
+                    </div>
+                    <!-- テキストスライダー -->
+                    <div class="swiper myTextSwiper">
+                        <div class="swiper-wrapper">
+                            <div class="swiper-slide text-content">
+                                <h2>機密文書を社外に出さずRAGで精度を向上</h2>
+                                <a href="https://ailia-ai.github.io/ailia-dx-insight/ja/RAG.html" class="btn-modern" target="_blank"><span>RAGについて詳しく見る</span><svg class="btn-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M200-120q-33 0-56.5-23.5T120-200v-560q0-33 23.5-56.5T200-840h280v80H200v560h560v-280h80v280q0 33-23.5 56.5T760-120H200Zm188-212-56-56 372-372H560v-80h280v280h-80v-144L388-332Z"/></svg></a>
+                            </div>
+                            <div class="swiper-slide text-content">
+                                <h2>機密会議の議事録を完全ローカルで</h2>
+                                <a href="https://ailia-ai.github.io/ailia-dx-insight/ja/Recording.html" class="btn-modern" target="_blank"><span>議事録について詳しく見る</span><svg class="btn-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M200-120q-33 0-56.5-23.5T120-200v-560q0-33 23.5-56.5T200-840h280v80H200v560h560v-280h80v280q0 33-23.5 56.5T760-120H200Zm188-212-56-56 372-372H560v-80h280v280h-80v-144L388-332Z"/></svg></a>
+                            </div>
+                            <div class="swiper-slide text-content">
+                                <h2>画像・音声を端末内で検索</h2>
+                                <a href="https://ailia-ai.github.io/ailia-dx-insight/ja/SearchImage.html" class="btn-modern" target="_blank"><span>画像・音声検索について詳しく見る</span><svg class="btn-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M200-120q-33 0-56.5-23.5T120-200v-560q0-33 23.5-56.5T200-840h280v80H200v560h560v-280h80v280q0 33-23.5 56.5T760-120H200Zm188-212-56-56 372-372H560v-80h280v280h-80v-144L388-332Z"/></svg></a>
+                            </div>
+                            <div class="swiper-slide text-content">
+                                <h2>資料に使う画像を生成</h2>
+                                <a href="https://ailia-ai.github.io/ailia-dx-insight/ja/GenerateImage.html" class="btn-modern" target="_blank"><span>画像生成について詳しく見る</span><svg class="btn-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M200-120q-33 0-56.5-23.5T120-200v-560q0-33 23.5-56.5T200-840h280v80H200v560h560v-280h80v280q0 33-23.5 56.5T760-120H200Zm188-212-56-56 372-372H560v-80h280v280h-80v-144L388-332Z"/></svg></a>
+                            </div>
+                        </div>
+                        <!-- スライドナビ矢印：ボタンの左右に配置 -->
+                        <div class="swiper-button-prev"></div>
+                        <div class="swiper-button-next"></div>
                     </div>
                 </div>
 
-                <!-- 右側の画像スライダー -->
+                <!-- 右カラム：画像スライダー -->
                 <div class="slider-area">
                     <div class="slider-contents-wrapper">
-                        <div class="swiper myImageSwiper swiper-container-box">
-                            <div class="swiper-wrapper">
-                                <div class="swiper-slide"><img src="img/mac1.png" alt="Slide 1"></div>
-                                <div class="swiper-slide"><img src="img/mac1.png" alt="Slide 3"></div>
-                                <div class="swiper-slide"><img src="img/mac1.png" alt="Slide 4"></div>
-                                <div class="swiper-slide"><img src="img/mac1.png" alt="Slide 2"></div>
+                        <!-- PCデバイス枠：画面が透明なPNG枠の裏にスライダーを敷く -->
+                        <div class="device-frame">
+                            <!-- 画面（スライダー本体） -->
+                            <div class="swiper myImageSwiper device-screen">
+                                <div class="swiper-wrapper">
+                                    <div class="swiper-slide"><img src="img/mv_rag.png" alt="Slide 1"></div>
+                                    <div class="swiper-slide"><img src="img/mv_minutes.png" alt="Slide 3"></div>
+                                    <div class="swiper-slide"><img src="img/mv_search.png" alt="Slide 4"></div>
+                                    <div class="swiper-slide"><img src="img/mv_generate.png" alt="Slide 2"></div>
+                                </div>
                             </div>
+                            <!-- PC枠画像（画面部分が透明）：最前面に重ねる -->
+                            <img class="device-frame-img" src="img/MacBook_Pro_M4_16-inch_Silver.png" alt="">
                         </div>
                     </div>
                     <div class="swiper-pagination"></div>
                 </div>
-
-                
-            </div>
-
-            <!-- テキストスライダーを hero-wrapper 直下に置き、絶対配置で左側に重ねる -->
-            <div class="swiper myTextSwiper">
-                <div class="swiper-wrapper">
-                    <div class="swiper-slide text-content">
-                        <h2>機密文書を社外に出さずRAGで精度を向上</h2>
-                        <a href="https://ailia-ai.github.io/ailia-dx-insight/ja/RAG.html" class="btn-modern" target="_blank"><span>RAGについて詳しく見る</span></a>
-                    </div>
-                    <div class="swiper-slide text-content">
-                        <h2>機密会議の議事録を完全ローカルで</h2>
-                        <a href="https://ailia-ai.github.io/ailia-dx-insight/ja/Recording.html" class="btn-modern" target="_blank"><span>議事録について詳しく見る</span></a>
-                    </div>
-                    <div class="swiper-slide text-content">
-                        <h2>画像・音声を端末内で検索</h2>
-                        <a href="https://ailia-ai.github.io/ailia-dx-insight/ja/SearchImage.html" class="btn-modern" target="_blank"><span>画像・音声検索について詳しく見る</span></a>
-                    </div>
-                    <div class="swiper-slide text-content">
-                        <h2>資料に使う画像を生成</h2>
-                        <a href="https://ailia-ai.github.io/ailia-dx-insight/ja/GenerateImage.html" class="btn-modern" target="_blank"><span>画像生成について詳しく見る</span></a>
-                    </div>
-                </div>
             </div>
 
         </div>
-
-        <div class="swiper-button-prev"></div>
-        <div class="swiper-button-next"></div>
 
     </div>
 
@@ -335,42 +339,42 @@
             </div>
         </div>
         <div class="function-card-grid">
-            <div class="function-card">
+            <div class="function-card fc-chat">
                 <div class="function-card-illust"><img src="img/Function_chat.png" alt="チャット"></div>
                 <div class="function-card-body">
                     <h3 class="function-card-title">チャット</h3>
                     <p class="function-card-desc">メールのドラフトや契約書の確認、ファイル・画像を読み込んでの対話まで。機密度に応じてローカルLLMとクラウドLLMを使い分けられます。</p>
                 </div>
             </div>
-            <div class="function-card">
+            <div class="function-card fc-rag">
                 <div class="function-card-illust"><img src="img/Function_rag.png" alt="RAG"></div>
                 <div class="function-card-body">
                     <h3 class="function-card-title">RAG</h3>
                     <p class="function-card-desc">フォルダ単位で社内文書を取り込み、根拠を示しながら回答。機密文書も端末内のローカルLLMで安全に参照できます。</p>
                 </div>
             </div>
-            <div class="function-card">
+            <div class="function-card fc-search">
                 <div class="function-card-illust"><img src="img/Function_search.png" alt="情報検索"></div>
                 <div class="function-card-body">
                     <h3 class="function-card-title">情報検索</h3>
                     <p class="function-card-desc">キーワードからAIが画像の内容や音声の特徴を理解し、該当ファイルを検索。機密性の高い画像・音声もローカルで安全に扱えます。</p>
                 </div>
             </div>
-            <div class="function-card">
+            <div class="function-card fc-translate">
                 <div class="function-card-illust"><img src="img/Function_translate.png" alt="翻訳"></div>
                 <div class="function-card-body">
                     <h3 class="function-card-title">翻訳</h3>
                     <p class="function-card-desc">PDF2PDFでレイアウトを保ったまま多言語化。長文翻訳や校正も、社外秘文書を外部に送信せずローカルLLMで処理できます。</p>
                 </div>
             </div>
-            <div class="function-card">
+            <div class="function-card fc-minutes">
                 <div class="function-card-illust"><img src="img/Function_minutes.png" alt="議事録作成"></div>
                 <div class="function-card-body">
                     <h3 class="function-card-title">議事録作成</h3>
                     <p class="function-card-desc">会議の発言を話者ごとに分離して自動で書き起こし、終了と同時に議事録が完成。録音ファイルからの作成や英語翻訳にも対応します。</p>
                 </div>
             </div>
-            <div class="function-card">
+            <div class="function-card fc-generate">
                 <div class="function-card-illust"><img src="img/Function_generate.png" alt="画像生成・音声合成"></div>
                 <div class="function-card-body">
                     <h3 class="function-card-title">画像生成・音声合成</h3>
